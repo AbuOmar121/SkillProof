@@ -1,0 +1,18 @@
+# Reference PDFs (large, read-only sources)
+*.pdf
+
+# Word / Office lock files
+~$*
+*.tmp
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Future prototype build output
+node_modules/
+target/
+dist/
+.env

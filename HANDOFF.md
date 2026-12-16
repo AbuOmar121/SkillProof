@@ -81,10 +81,12 @@ executive summary, glossary, references and lists of figures/tables depend on ev
 | 1 | Project Initiation | 1.0 (1.1 – 1.7) | 7 | `tasks-done/phase-1-project-initiation/` | ✅ Drafted |
 | 2 | Project Management Plan | 2.0 (2.1 – 2.10) | 8 | `tasks-done/phase-2-project-management/` | ✅ Drafted |
 | 3 | Software Requirements Specification | 3.0 (3.1 – 3.9) | 8 | `tasks-done/phase-3-srs/` | ✅ Drafted |
-| 4 | System Analysis | 4.0 (4.1 – 4.2) | 6 | `tasks-done/phase-4-system-analysis/` | ✅ Drafted |
-| 5 | System Design | 5.0 (5.1 – 5.4) | 7 | `tasks-done/phase-5-system-design/` | ✅ Drafted |
-| 6 | Implementation & User Manual (bonus) | 6.0, 7.0 | 5 | `tasks-done/phase-6-implementation-and-manual/` | ✅ Drafted (describes planned prototype; update after build) |
-| 7 | Front Matter & Finalization | Cover, History, AI, Exec Summary, Glossary, TOC, 8.0, Checklist | 5 | `tasks-done/phase-7-front-matter-and-finalization/` | ✅ Drafted |
+| 4 | System Analysis | 4.0 (4.1 – 4.2) | 6 | `tasks-done/phase-4-system-analysis/` | ⏳ Not started |
+| 5 | System Design | 5.0 (5.1 – 5.4) | 7 | `tasks-done/phase-5-system-design/` | ⏳ Not started |
+| 6 | Implementation & User Manual (bonus) | 6.0, 7.0 | 5 | `tasks-done/phase-6-implementation-and-manual/` | ⏳ Not started |
+| 7 | Front Matter & Finalization | Cover, History, AI, Exec Summary, Glossary, TOC, 8.0, Checklist | 5 | `tasks-done/phase-7-front-matter-and-finalization/` | ⏳ Not started |
+
+**Current scope:** Phases 1–3 (chapters 1.0–3.0) are drafted. Phases 4–7 are planned in the task index below; their files do not exist yet.
 
 **"Drafted"** = content written in Markdown and committed. It still needs the team's
 review, real names/IDs, rendered diagrams, and transfer into `SkillProof.docx`.

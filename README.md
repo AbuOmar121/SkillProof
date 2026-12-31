@@ -10,4 +10,4 @@ Web-based micro-credential and skill-evidence exchange platform connecting **Iss
 | [implementation-plans/](implementation-plans/) | How each phase/task is executed |
 | [tasks-done/](tasks-done/) | Docx-ready content for every template section, by phase |
 
-The final report is assembled manually in `SkillProof.docx` from the files in `tasks-done/`.
+The final report is `SkillProof.docx`, the only Word file in the repository; its content comes from the files in `tasks-done/`.

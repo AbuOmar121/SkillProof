@@ -278,5 +278,5 @@ Owners are placeholders until the team assigns them. Estimates are team hours fo
 ## Phase close-out
 1. Run the CLAUDE.md §6 cross-file checklist.
 2. Update HANDOFF.md §3 and §8.
-3. Render the Mermaid diagrams and transfer chapter 4 into `finalSkillProof.merged.docx`.
+3. Render the Mermaid diagrams and transfer chapter 4 into `SkillProof.docx`.
 4. Commit per CLAUDE.md §4 and tag `v0.4-phase4`.

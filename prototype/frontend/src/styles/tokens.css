@@ -27,6 +27,7 @@
   --color-nav-text: var(--white);
   --color-nav-active: var(--lime);
   --color-focus: var(--black);
+  --color-backdrop: rgb(17 17 17 / 55%);
   --color-danger-bg-hover: #7d1616;
 
   /* semantic: text on background */

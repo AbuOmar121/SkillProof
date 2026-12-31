@@ -28,7 +28,7 @@ Add `SHOTS=../../diagrams/manual` to save screenshots, and `BASE_URL=...` for an
 
 ## Layout check
 Opens every screen at five widths with mocked data, reports horizontal overflow and fails if the
-requests sent differ from `e2e/expected-requests.json`. It only needs the web server.
+requests sent differ from `e2e/expected-requests.json` or the phone menu misbehaves. It only needs the web server.
 
     cd e2e && npm run layout
 

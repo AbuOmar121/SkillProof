@@ -323,6 +323,66 @@ const EMPTY = [
   }],
 ];
 
+// The phone menu: opens, holds focus, closes, and reaches every screen of the role.
+const MENUS = {
+  ISSUER_STAFF: ['/', '/competencies', '/issue', '/credentials', '/history'],
+  LEARNER: ['/', '/portfolio', '/share', '/shares', '/history'],
+  VERIFIER: ['/', '/received'],
+  ADMIN: ['/', '/history'],
+};
+const menuFlow = (routes) => async ({ page, go, state }) => {
+  const expect = async (what, condition) => {
+    try {
+      await page.waitForFunction(condition, { timeout: 3000 });
+    } catch {
+      throw new Error('Phone menu: ' + what + ' ' + JSON.stringify(await page.evaluate(() => [location.pathname,
+        document.querySelector('.menu-button')?.getAttribute('aria-expanded'), document.activeElement.className,
+        Boolean(document.querySelector('main[inert]'))])));
+    }
+  };
+  const open = async () => {
+    await page.click('.menu-button');
+    await expect('did not open', () => document.querySelector('.menu-button').getAttribute('aria-expanded') === 'true'
+      && document.activeElement.matches('.drawer-close') && document.querySelector('main').hasAttribute('inert'));
+  };
+  const closed = () => expect('did not close and return focus', () => !document.querySelector('.sidebar.open')
+    && document.activeElement.matches('.menu-button') && !document.querySelector('main').hasAttribute('inert')
+    && document.body.style.overflow === ''
+    && getComputedStyle(document.querySelector('.sidebar')).visibility === 'hidden');
+
+  // Without the slide animation, so that taps do not land on a moving drawer.
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  await go('/', 'Welcome,');
+  const listed = await page.$$eval('nav a', (links) => links.map((a) => a.getAttribute('href')));
+  if (listed.join() !== routes.join()) throw new Error('Phone menu lists ' + listed.join());
+  await open();
+  await state('open');
+  await page.keyboard.press('Escape');
+  await closed();
+  await open();
+  await page.click('.drawer-close');
+  await closed();
+  await open();
+  await page.mouse.click(page.viewport().width - 5, 400);
+  await closed();
+  for (const route of [...routes.slice(1), '/', '/']) {
+    await open();
+    await page.click(`nav a[href="${route}"]`);
+    await closed();
+    await expect('did not reach ' + route, `location.pathname === '${route}'`);
+  }
+  await open();
+  await page.setViewport({ width: 1024, height: 740 });
+  await expect('stayed open on a wide screen', () => !document.querySelector('.sidebar.open')
+    && !document.querySelector('main').hasAttribute('inert'));
+};
+
+for (const width of [320, 360]) {
+  for (const [role, routes] of Object.entries(MENUS)) {
+    await flow('menu-' + role.toLowerCase(), role, width, menuFlow(routes));
+  }
+}
+
 for (const width of WIDTHS) {
   for (const [name, role, run] of FLOWS) await flow(name, role, width, run);
   for (const [name, role, run] of EMPTY) await flow(name, role, width, run, { empty: true });

@@ -82,12 +82,12 @@ executive summary, glossary, references and lists of figures/tables depend on ev
 | 1 | Project Initiation | 1.0 (1.1 – 1.7) | 7 | `tasks-done/phase-1-project-initiation/` | ✅ Drafted, in Word |
 | 2 | Project Management Plan | 2.0 (2.1 – 2.10) | 8 | `tasks-done/phase-2-project-management/` | ✅ Drafted, in Word |
 | 3 | Software Requirements Specification | 3.0 (3.1 – 3.9) | 8 | `tasks-done/phase-3-srs/` | ✅ Drafted, in Word |
-| 4 | System Analysis | 4.0 (4.1 – 4.2) | 6 | `tasks-done/phase-4-system-analysis/` | ✅ Drafted, not yet in Word |
-| 5 | System Design | 5.0 (5.1 – 5.4) | 7 | `tasks-done/phase-5-system-design/` | ✅ Drafted, not yet in Word |
-| 6 | Implementation & User Manual (bonus) | 6.0, 7.0 | 5 | `tasks-done/phase-6-implementation-and-manual/` | ✅ Drafted, not yet in Word |
-| 7 | Front Matter & Finalization | Cover, History, AI, Exec Summary, Glossary, TOC, 8.0, Checklist | 5 | `tasks-done/phase-7-front-matter-and-finalization/` | ⏳ Not started |
+| 4 | System Analysis | 4.0 (4.1 – 4.2) | 6 | `tasks-done/phase-4-system-analysis/` | ✅ Drafted, in Word |
+| 5 | System Design | 5.0 (5.1 – 5.4) | 7 | `tasks-done/phase-5-system-design/` | ✅ Drafted, in Word |
+| 6 | Implementation & User Manual (bonus) | 6.0, 7.0 | 5 | `tasks-done/phase-6-implementation-and-manual/` | ✅ Drafted, in Word |
+| 7 | Front Matter & Finalization | Cover, History, AI, Exec Summary, Glossary, TOC, 8.0, Checklist | 5 | `tasks-done/phase-7-front-matter-and-finalization/` | ✅ Drafted, in Word; team items open (T7.5) |
 
-**Current scope:** Phases 1–5 (chapters 1.0–5.0) are drafted. Phases 6–7 are planned in the task index below; their files do not exist yet.
+**Current scope:** all seven phases are drafted and in `finalSkillProof.merged.docx`. The open items before submission are listed in [T7.5](tasks-done/phase-7-front-matter-and-finalization/T7.5-final-checklist.md) and §8.
 
 **"Drafted"** = content written in Markdown and committed. It still needs the team's
 review, real names/IDs, rendered diagrams, and transfer into `SkillProof.docx`.
@@ -278,10 +278,10 @@ If time runs short: **drop the prototype first** (it is a bonus), never the anal
 | G-4 | Requirement-gathering methods: only document analysis + prototyping are claimed. Do **not** claim interviews/questionnaires unless they actually happen (template §3.2 rule). | Team | Yes (honesty) |
 | G-5 | The prototype is built and T6.1–T6.4 describe it with screenshots. Still open: a manual walk-through of the user manual, and each member reading and running the code before the discussion. | Team | No (bonus) |
 | G-6 | NPV in brief (≈11,915) differs slightly from recomputation (11,948). Decide which figure and method to present. | Team | No |
-| G-7 | AI Use Declaration must list the AI tools actually used. | Team | Yes (integrity) |
+| G-7 | AI Use Declaration must list the AI tools actually used. 31 December 2026: the declaration is in the Word file with highlighted placeholders that the team must complete. | Team | Yes (integrity) |
 | G-8 | The Fursa cover, abstract, acknowledgments and author property are replaced with SkillProof content in `finalSkillProof.merged.docx` (26 December 2026). The older `finalSkillProof.docx` is kept by team decision, still contains the Fursa pages and must not be submitted. The last paragraph of the abstract now covers Chapters 4–7. | Team | Yes (submission) |
 | G-9 | Team size conflict: the task files (T1.3, T1.4, T1.6, T2.1, T2.2, T2.5) state **four** members and ≈ 720 person-hours; the new cover and the cover of `SkillProof.docx` list **five** students. | Team | Yes (content accuracy) |
-| G-10 | T3.2 and T3.8 state that GUI mockups (Section 5.4) were walked through with the team and supervisor, but Phase 5 has not started. Confirm it happened or reword. | Team | Yes (honesty) |
+| G-10 | T3.2 and T3.8 state that GUI mockups (Section 5.4) were walked through with the team and supervisor, but Phase 5 has not started. Confirm it happened or reword. (Phase 5 has since been drafted.) Section 3.9 also states that the team read every UC and FR aloud against the brief; confirm or reword. | Team | Yes (honesty) |
 | G-11 | Resolved 31 December 2026 (team): stored lifecycle state and verification result are separate; see T4.2. | Team | No |
 | G-12 | Resolved 31 December 2026 (team): FR-30, UC-09 and A-12 amended, also in the Word file; supervisor confirmation of A-12 still pending. | Team | No |
 | G-13 | Resolved 31 December 2026 (team) in T3.1, with a fifth flow (received shares, FR-29). Figure 3-1 and the Word file are updated. | Team | No |

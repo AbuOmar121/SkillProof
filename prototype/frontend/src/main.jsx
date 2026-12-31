@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router-do
 import { clearSession, loadSession, saveSession } from './api';
 import Competencies from './Competencies';
 import Credentials from './Credentials';
+import History from './History';
 import Issue from './Issue';
 import { CredentialDetail, Portfolio } from './Portfolio';
 import Share from './Share';
@@ -16,8 +17,9 @@ import SignIn from './SignIn';
 import './styles.css';
 
 const MENUS = {
-  ISSUER_STAFF: [['/competencies', 'Competencies'], ['/issue', 'Issue credential'], ['/credentials', 'Credentials']],
-  LEARNER: [['/portfolio', 'My portfolio'], ['/share', 'Share'], ['/shares', 'My shares']],
+  ISSUER_STAFF: [['/competencies', 'Competencies'], ['/issue', 'Issue credential'], ['/credentials', 'Credentials'], ['/history', 'Audit history']],
+  ADMIN: [['/history', 'Audit history']],
+  LEARNER: [['/portfolio', 'My portfolio'], ['/share', 'Share'], ['/shares', 'My shares'], ['/history', 'Audit history']],
   VERIFIER: [['/received', 'Received shares']],
 };
 
@@ -42,6 +44,7 @@ function Workspace({ session, onExpired }) {
           {learner && <Route path="/share" element={<Share call={call} />} />}
           {learner && <Route path="/shares" element={<Shares call={call} />} />}
           {session.role === 'VERIFIER' && <Route path="/received" element={<Verify call={call} />} />}
+          {session.role !== 'VERIFIER' && <Route path="/history" element={<History call={call} />} />}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

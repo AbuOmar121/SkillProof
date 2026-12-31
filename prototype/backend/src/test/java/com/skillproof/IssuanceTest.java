@@ -53,6 +53,19 @@ class IssuanceTest extends IntegrationTest {
     }
 
     @Test
+    void detailIncludesTheJsonViewAndTheFileHashIsStored() {
+        var request = request("learner01", "Database Design");
+        request.put("evidence", List.of(Map.of("type", "Project", "title", "t", "description", "d",
+                "date", "2026-02-01", "assessor", "a", "fileName", "schema.pdf", "fileHash", "a".repeat(64))));
+        String id = issue(tokenFor("staff01"), request);
+        var detail = call(HttpMethod.GET, "/api/portfolio/" + id, tokenFor("learner01"), null).getBody();
+        assertThat((Map<String, Object>) detail.get("json")).containsKeys("@context", "id", "type", "issuer",
+                "validFrom", "validUntil", "credentialSubject", "credentialStatus");
+        assertThat(jdbc.queryForObject("SELECT file_name FROM evidence WHERE credential_id = ?", String.class, id))
+                .isEqualTo("schema.pdf");
+    }
+
+    @Test
     void changedContentNoLongerMatchesTheHash() {
         String id = issue(tokenFor("staff01"), request("learner01", "Database Design"));
         jdbc.update("UPDATE credential SET valid_until = '2035-01-01' WHERE id = ?", id);

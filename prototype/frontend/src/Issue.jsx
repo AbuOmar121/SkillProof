@@ -31,12 +31,19 @@ export default function Issue({ call }) {
   const competency = data?.competencies.find((c) => c.id === award.competencyId);
   const request = { ...award, validUntil: award.validUntil || null, evidence };
 
-  function addEvidence(event) {
+  async function addEvidence(event) {
     event.preventDefault();
+    const form = event.target;
     // Read the values now: React runs the state update after the form has been cleared.
-    const item = Object.fromEntries(new FormData(event.target));
+    const { file, ...item } = Object.fromEntries(new FormData(form));
+    if (file?.size) {
+      // The file stays on this computer; only its name and SHA-256 value are sent (A-04).
+      const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+      item.fileName = file.name;
+      item.fileHash = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
     setEvidence((list) => [...list, item]);
-    event.target.reset();
+    form.reset();
   }
 
   async function send(path, done) {
@@ -91,7 +98,7 @@ export default function Issue({ call }) {
             options={data.competencies.map((c) => [c.id, c.title])} />
           <Select label="Attainment level" name="levelId" value={award.levelId} onChange={set('levelId')}
             options={(competency?.levels || []).map((l) => [l.id, l.name])} />
-          <Field label="Valid from" name="validFrom" type="date" value={award.validFrom}
+          <Field label="Valid from" name="validFrom" type="date" value={award.validFrom} max={today()}
             onChange={(e) => set('validFrom')(e.target.value)} />
           <Field label="Valid until (optional)" name="validUntil" type="date" value={award.validUntil}
             onChange={(e) => set('validUntil')(e.target.value)} />
@@ -116,6 +123,7 @@ export default function Issue({ call }) {
             <Field label="Date" name="date" type="date" required max={today()} />
             <Field label="Assessor" name="assessor" required maxLength={120} />
             <Field label="Reference link (optional)" name="referenceUrl" type="url" maxLength={500} />
+            <Field label="Evidence file (optional, not uploaded)" name="file" type="file" />
             <button type="submit" className="secondary">Add evidence</button>
           </form>
 

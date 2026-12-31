@@ -40,3 +40,7 @@ button.danger { background: #9b1c1c; }
 .badge.result { display: inline-block; font-size: 1.4rem; }
 .badge.valid { color: #146c2e; background: #e3f4e6; }
 .badge.unverified { color: #444d56; background: #e6e8eb; }
+.panel.warning { border: 3px solid #9b1c1c; margin-top: 1rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: flex-end; }
+.filters button { margin-bottom: 0.9rem; }
+.json { background: #f6f8fa; padding: 0.8rem; overflow-x: auto; }

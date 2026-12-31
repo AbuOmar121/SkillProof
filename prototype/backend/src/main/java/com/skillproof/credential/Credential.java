@@ -24,6 +24,10 @@ public class Credential {
     private String lifecycleState;
     private String integrityHash;
     private UUID replacesId;
+    private String revocationReason;
+    private String revocationComment;
+    private Instant revokedAt;
+    private UUID revokedBy;
 
     protected Credential() {
     }
@@ -76,6 +80,20 @@ public class Credential {
 
     public LocalDate getValidUntil() {
         return validUntil;
+    }
+
+    /** Cannot be undone: no method sets the state back. */
+    void revoke(RevocationReason reason, String comment, UUID actor) {
+        lifecycleState = "REVOKED";
+        revocationReason = reason.name();
+        revocationComment = comment;
+        revokedAt = Instant.now();
+        revokedBy = actor;
+    }
+
+    public String revocationSummary() {
+        return revokedAt == null ? null : revokedAt.atOffset(java.time.ZoneOffset.UTC).toLocalDate()
+                + " — revoked: " + RevocationReason.valueOf(revocationReason).label();
     }
 
     public boolean isRevoked() {

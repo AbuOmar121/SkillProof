@@ -51,6 +51,11 @@ export function CredentialDetail({ call }) {
       </table>
       <h2>Status history</h2>
       <ul>{data.history.map((h) => <li key={h}>{h}</li>)}</ul>
+      <details>
+        <summary>View JSON</summary>
+        <p>Inspired by W3C Verifiable Credentials 2.0; not signed and not a compliant credential.</p>
+        <pre className="json">{JSON.stringify(data.json, null, 2)}</pre>
+      </details>
     </>
   );
 }

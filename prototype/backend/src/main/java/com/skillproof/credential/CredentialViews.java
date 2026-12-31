@@ -4,7 +4,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -46,6 +48,28 @@ public class CredentialViews {
     public Optional<Summary> byId(UUID id) {
         return jdbc.query(SELECT + "WHERE c.id = ?", CredentialViews::summary, id.toString())
                 .stream().findFirst();
+    }
+
+    /**
+     * A JSON view inspired by the W3C Verifiable Credentials Data Model 2.0 (FR-17). It is not
+     * signed and no compliance is claimed.
+     */
+    public Map<String, Object> json(Summary c) {
+        Map<String, Object> ids = jdbc.queryForMap(
+                "SELECT organisation_id, learner_id FROM credential WHERE id = ?", c.id().toString());
+        Map<String, Object> json = new LinkedHashMap<>();
+        json.put("@context", List.of("https://www.w3.org/ns/credentials/v2"));
+        json.put("id", "urn:uuid:" + c.id());
+        json.put("type", List.of("VerifiableCredential", "SkillProofMicroCredential"));
+        json.put("issuer", Map.of("id", "urn:uuid:" + ids.get("organisation_id"), "name", c.issuer()));
+        json.put("validFrom", c.validFrom() + "T00:00:00Z");
+        if (c.validUntil() != null) {
+            json.put("validUntil", c.validUntil() + "T23:59:59Z");
+        }
+        json.put("credentialSubject", Map.of("id", "urn:uuid:" + ids.get("learner_id"), "name", c.learner(),
+                "competency", c.competency(), "attainmentLevel", c.level()));
+        json.put("credentialStatus", Map.of("type", "SkillProofStatus", "status", c.state()));
+        return json;
     }
 
     public String competencyDescription(UUID credentialId) {

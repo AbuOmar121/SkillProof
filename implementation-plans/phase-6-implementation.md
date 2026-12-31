@@ -94,3 +94,8 @@ B1 to B5 give a demonstrable system. If time runs short, stop after B5.
   - Core FRs covered: 22–27, 29–34; also FR-28 (history) and grant expiry at access time (FR-39).
   - For T6.1: the grant access check is in `VerificationService`, not `AccessPolicy`; the grant list gives the verifier the share code so that opening from the list is audited.
   - Open: G-14 (future *valid from*).
+- B5 `feat/revoke-history`: done 31 December 2026. 49 backend tests pass; the brief §18 path ran end to end through the screens in a headless browser from an empty database.
+  - Core FRs covered: 36, 37, 40, 41, 44; also FR-42 (history scopes).
+  - G-14 resolved: *valid from* cannot be in the future.
+  - Closed two gaps found in a check against the High-priority list: the JSON view (FR-19, FR-17) and attaching an evidence file name and hash in the screen (FR-13). **All 32 core FRs are now implemented.**
+  - For T6.1: issuer history covers events on the organisation's competencies and credentials only; verifier checks are not shown to issuers.

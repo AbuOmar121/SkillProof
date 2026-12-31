@@ -11,7 +11,14 @@ import com.skillproof.issuer.IssuerDirectory.Membership;
 import com.skillproof.security.AccessPolicy;
 import com.skillproof.security.CurrentUser;
 import com.skillproof.web.ApiException;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Stream;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -32,7 +39,10 @@ public class CredentialService {
     }
 
     public record Detail(CredentialViews.Summary credential, String competencyDescription,
-            List<CredentialViews.EvidenceSummary> evidence, List<String> history) {
+            List<CredentialViews.EvidenceSummary> evidence, List<String> history, Map<String, Object> json) {
+    }
+
+    public record ReasonOption(String value, String label) {
     }
 
     private record Checked(Membership membership, String learnerName, Competency competency,
@@ -101,6 +111,35 @@ public class CredentialService {
         return views.ofOrganisation(access.requireApprovedOrganisation().organisationId());
     }
 
+    @PreAuthorize("hasRole('ISSUER_STAFF')")
+    public List<ReasonOption> requestRevocation(UUID id) {
+        ownCredential(credentials.findById(id), id);
+        return Arrays.stream(RevocationReason.values()).map(r -> new ReasonOption(r.name(), r.label())).toList();
+    }
+
+    @PreAuthorize("hasRole('ISSUER_STAFF')")
+    @Transactional
+    public void confirmRevocation(UUID id, RevocationReason reason, String comment) {
+        Credential credential = ownCredential(credentials.lockById(id), id);
+        if (credential.isRevoked()) {
+            throw new ApiException(HttpStatus.CONFLICT, "Credential already revoked");
+        }
+        String note = comment == null || comment.isBlank() ? null : comment.strip();
+        if (reason == RevocationReason.OTHER && note == null) {
+            throw invalid("Give a comment for the reason Other");
+        }
+        credential.revoke(reason, note, CurrentUser.id());
+        audit.record(EventType.CREDENTIAL_REVOKED, "CREDENTIAL", id.toString());
+    }
+
+    /** An unknown id is refused like another organisation's, so ids cannot be probed. */
+    private Credential ownCredential(Optional<Credential> found, UUID id) {
+        Membership membership = access.requireApprovedOrganisation();
+        Credential credential = found.orElseThrow(() -> access.deny("CREDENTIAL", id.toString()));
+        access.requireSameOrganisation(membership, credential.getOrganisationId(), "CREDENTIAL", id);
+        return credential;
+    }
+
     @PreAuthorize("hasRole('LEARNER')")
     public List<CredentialViews.Summary> portfolio() {
         return views.ofLearner(CurrentUser.id());
@@ -114,7 +153,10 @@ public class CredentialService {
         access.requireOwner(credential.getLearnerId(), "CREDENTIAL", id);
         CredentialViews.Summary summary = views.byId(id).orElseThrow();
         return new Detail(summary, views.competencyDescription(id), views.evidence(id),
-                List.of(summary.issuedOn() + " — issued"));
+                Stream.of(summary.issuedOn() + " — issued",
+                        "EXPIRED".equals(summary.state()) ? summary.validUntil() + " — expired" : null,
+                        credential.revocationSummary())
+                        .filter(Objects::nonNull).toList(), views.json(summary));
     }
 
     private Checked check(IssuanceRequest request) {
@@ -133,6 +175,9 @@ public class CredentialService {
                         + "WHERE u.id = ? AND u.account_status = 'ACTIVE'",
                 (rs, n) -> rs.getString(1), request.learnerId().toString())
                 .stream().findFirst().orElseThrow(() -> invalid("Select an active learner"));
+        if (request.validFrom().isAfter(LocalDate.now(ZoneOffset.UTC))) {
+            throw invalid("Valid from cannot be in the future");
+        }
         if (request.validUntil() != null && !request.validUntil().isAfter(request.validFrom())) {
             throw invalid("Valid until must be later than valid from");
         }

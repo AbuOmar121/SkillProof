@@ -1,6 +1,8 @@
 package com.skillproof.credential;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -41,6 +43,20 @@ public class CredentialApi {
     @GetMapping("/credentials")
     public List<CredentialViews.Summary> issued() {
         return service.issued();
+    }
+
+    public record Revocation(@NotNull RevocationReason reason, @Size(max = 500) String comment) {
+    }
+
+    @GetMapping("/credentials/{id}/revocation")
+    public List<CredentialService.ReasonOption> revocationOptions(@PathVariable UUID id) {
+        return service.requestRevocation(id);
+    }
+
+    @PostMapping("/credentials/{id}/revocation")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void revoke(@PathVariable UUID id, @Valid @RequestBody Revocation body) {
+        service.confirmRevocation(id, body.reason(), body.comment());
     }
 
     @GetMapping("/portfolio")

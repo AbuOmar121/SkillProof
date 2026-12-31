@@ -38,5 +38,6 @@
 - Someone who did not build the system should try the steps once.
 
 ### Result
-- Status: Not started (waits for implementation)
-- Commit: —
+- Status: Drafted 31 December 2026. Installation steps followed from a fresh clone; `demo.mjs` passed there. Screenshots are those in `diagrams/manual/`.
+- Open: a person who did not build the system should follow 7.2 and 7.3 by hand; owner and support are unnamed.
+- Commit: `docs(T6.5): add the user manual`

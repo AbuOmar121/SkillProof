@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import Alert from './components/Alert';
+import AuthCard from './components/AuthCard';
 import { api } from './api';
 import Field from './Field';
 
@@ -20,16 +22,15 @@ export default function SignIn({ onSignIn }) {
   }
 
   return (
-    <main className="card">
-      <h1>Sign in</h1>
-      {message && <p role="status">{message}</p>}
+    <AuthCard title="Sign in">
+      <Alert notice>{message}</Alert>
       <form onSubmit={submit}>
         <Field label="E-mail" name="email" type="email" autoComplete="username" required />
         <Field label="Password" name="password" type="password" autoComplete="current-password" required />
-        {error && <p className="error" role="alert">{error}</p>}
+        <Alert>{error}</Alert>
         <button type="submit">Sign in</button>
       </form>
-      <p><Link to="/register">Register as verifier</Link></p>
-    </main>
+      <p className="alternative"><Link to="/register">Register as verifier</Link></p>
+    </AuthCard>
   );
 }

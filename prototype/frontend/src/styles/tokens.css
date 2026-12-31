@@ -1,0 +1,73 @@
+/* The only file with literal colours. Contrast figures are in docs/UI_REFACTORING_PLAN.md §4. */
+:root {
+  /* brand */
+  --lime: #a9d14f;
+  --olive: #98b45c;
+  --charcoal: #3a3a3a;
+  --black: #111111;
+  --white: #ffffff;
+  --mint: #eef6d8;
+  --gray: #9a9a9a;
+
+  /* roles */
+  --color-text: var(--black);
+  --color-text-secondary: var(--charcoal);
+  --color-surface: var(--white);
+  --color-surface-tint: var(--mint);
+  --color-page: #fafbf7;
+  --color-divider: #e3e6dc;
+  --color-control-border: #767676;
+  --color-disabled-bg: #ececec;
+  --color-disabled-text: #5a5a5a;
+  --color-primary-bg: var(--lime);
+  --color-primary-bg-hover: var(--olive);
+  --color-primary-text: var(--black);
+  --color-nav-bg: var(--charcoal);
+  --color-nav-hover: #4a4a4a;
+  --color-nav-text: var(--white);
+  --color-nav-active: var(--lime);
+  --color-focus: var(--black);
+  --color-backdrop: rgb(17 17 17 / 55%);
+  --color-danger-bg-hover: #7d1616;
+
+  /* semantic: text on background */
+  --valid-fg: #1e6b30;
+  --valid-bg: #e3f4e6;
+  --expired-fg: #7a4f00;
+  --expired-bg: #fff0c2;
+  --revoked-fg: #9b1c1c;
+  --revoked-bg: #fde3e3;
+  --unverified-fg: #444444;
+  --unverified-bg: #ececec;
+
+  /* type */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Consolas, monospace;
+  --text-display: 1.75rem;
+  --text-title: 1.25rem;
+  --text-body: 1rem;
+  --text-label: 0.875rem;
+  --text-small: 0.875rem;
+
+  /* spacing, shape, size */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --radius-s: 0.375rem;
+  --radius-m: 0.75rem;
+  --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(17 17 17 / 8%);
+  --shadow-2: 0 8px 24px rgb(17 17 17 / 14%);
+  --control-height: 2.75rem;
+  --row-height: 3rem;
+  --form-width: 36rem;
+  --page-width: 72rem;
+}
+
+@media (min-width: 64rem) {
+  :root { --text-display: 2rem; }
+}

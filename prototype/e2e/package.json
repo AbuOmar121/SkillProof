@@ -1,0 +1,7 @@
+{
+  "name": "skillproof-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": { "demo": "node demo.mjs", "layout": "node layout.mjs" },
+  "dependencies": { "puppeteer": "^24.0.0" }
+}

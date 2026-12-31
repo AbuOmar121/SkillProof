@@ -1,9 +1,10 @@
-const BADGES = { ACTIVE: '● Active', EXPIRED: '⏳ Expired', REVOKED: '✖ Revoked' };
+import Alert from './components/Alert';
+const BADGES = { ACTIVE: '● Active', EXPIRED: '⏳ Expired', REVOKED: '✖ Revoked', WITHDRAWN: '✖ Withdrawn' };
 
 export const Badge = ({ state }) => <span className={`badge ${state.toLowerCase()}`}>{BADGES[state]}</span>;
 
 export function Status({ error, data }) {
-  if (error) return <p className="error" role="alert">{error}</p>;
+  if (error) return <Alert>{error}</Alert>;
   return data ? null : <p role="status">Loading…</p>;
 }
 

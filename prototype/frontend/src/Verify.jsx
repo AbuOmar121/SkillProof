@@ -1,6 +1,11 @@
 import { useState } from 'react';
+import Alert from './components/Alert';
+import DataTable from './components/DataTable';
+import DetailList from './components/DetailList';
+import EmptyState from './components/EmptyState';
 import Field from './Field';
 import { useLoad } from './useApi';
+import { useReveal } from './useReveal';
 import { Status } from './ui';
 
 const RESULT = {
@@ -11,21 +16,20 @@ const RESULT = {
 };
 
 function Result({ response }) {
+  const reveal = useReveal(response);
   const d = response.details;
   return (
-    <div className="panel" role="status">
+    <div className="panel outcome" role="status" ref={reveal}>
       <p className={`badge result ${response.result.toLowerCase()}`}>{RESULT[response.result]}</p>
       <p>Checked {new Date(response.checkedAt).toLocaleString()}</p>
       {d ? (
-        <table>
-          <tbody>
-            <tr><th>Learner</th><td>{d.learner}</td></tr>
-            <tr><th>Competency</th><td>{d.competency}</td></tr>
-            <tr><th>Level</th><td>{d.level}</td></tr>
-            <tr><th>Issuer</th><td>{d.issuer}</td></tr>
-            <tr><th>Valid</th><td>{d.validFrom} to {d.validUntil || 'no end date'}</td></tr>
-          </tbody>
-        </table>
+        <DetailList items={[
+          ['Learner', d.learner],
+          ['Competency', d.competency],
+          ['Level', d.level],
+          ['Issuer', d.issuer],
+          ['Valid', `${d.validFrom} to ${d.validUntil || 'no end date'}`],
+        ]} />
       ) : <p>The credential could not be verified. No details are shown.</p>}
     </div>
   );
@@ -36,6 +40,8 @@ export default function Verify({ call }) {
   const [open, setOpen] = useState(null);
   const [response, setResponse] = useState(null);
   const [message, setMessage] = useState('');
+  const openedShare = useReveal(open);
+  const refusal = useReveal(message);
 
   async function run(action) {
     setMessage('');
@@ -59,43 +65,42 @@ export default function Verify({ call }) {
   return (
     <>
       <h1>Received shares</h1>
-      <form className="form" onSubmit={(e) => { e.preventDefault(); openCode(new FormData(e.target).get('code')); }}>
-        <Field label="Open by share code" name="code" required maxLength={12} />
-        <button type="submit">Open</button>
-      </form>
-      {message && <p className="error" role="alert">{message}</p>}
-      <Status data={shares.data} error={shares.error} />
-      {shares.data?.length === 0 && <p>No shares yet.</p>}
-      {shares.data?.length > 0 && (
-        <table>
-          <thead><tr><th>Learner</th><th>Purpose</th><th>Access ends</th><th>Status</th></tr></thead>
-          <tbody>
-            {shares.data.map((g) => (
-              <tr key={g.id}>
-                <td>{g.learner}</td><td>{g.purpose}</td><td>{g.endDate}</td>
-                <td>{g.status === 'ACTIVE'
-                  ? <button className="link dark" onClick={() => openCode(g.shareCode)}>Open</button>
-                  : g.status.toLowerCase()}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-      {open && (
-        <section>
-          <h2>Shared credentials</h2>
-          <ul>
-            {open.credentials.map((c) => (
-              <li key={c.id}>{c.competency} <button className="secondary" onClick={() => check(c.id)}>Verify</button></li>
-            ))}
-          </ul>
-          <form className="form" onSubmit={(e) => { e.preventDefault(); check(new FormData(e.target).get('identifier')); }}>
-            <Field label="Or check a credential identifier" name="identifier" required maxLength={100} />
-            <button type="submit" className="secondary">Check</button>
+      <div className={open ? 'verify split' : 'verify'}>
+        <div>
+          <form className="form" onSubmit={(e) => { e.preventDefault(); openCode(new FormData(e.target).get('code')); }}>
+            <Field label="Open by share code" name="code" required maxLength={12} />
+            <button type="submit">Open</button>
           </form>
-          {response && <Result response={response} />}
-        </section>
-      )}
+          <div ref={refusal}><Alert>{message}</Alert></div>
+          <Status data={shares.data} error={shares.error} />
+          {shares.data?.length === 0 && <EmptyState>No shares yet.</EmptyState>}
+          {shares.data?.length > 0 && (
+            <DataTable rows={shares.data} rowKey={(g) => g.id} columns={[
+              { title: 'Learner', cell: (g) => g.learner },
+              { title: 'Purpose', cell: (g) => g.purpose },
+              { title: 'Access ends', cell: (g) => g.endDate },
+              { title: 'Status', cell: (g) => (g.status === 'ACTIVE'
+                ? <button className="secondary" onClick={() => openCode(g.shareCode)}>Open</button>
+                : <span className={`badge ${g.status.toLowerCase()}`}>{g.status.toLowerCase()}</span>) },
+            ]} />
+          )}
+        </div>
+        {open && (
+          <section className="panel opened" ref={openedShare}>
+            <h2>Shared credentials</h2>
+            <ul className="checks">
+              {open.credentials.map((c) => (
+                <li key={c.id}><span>{c.competency}</span> <button className="secondary" onClick={() => check(c.id)}>Verify</button></li>
+              ))}
+            </ul>
+            <form className="form" onSubmit={(e) => { e.preventDefault(); check(new FormData(e.target).get('identifier')); }}>
+              <Field label="Or check a credential identifier" name="identifier" required maxLength={100} />
+              <button type="submit" className="secondary">Check</button>
+            </form>
+            {response && <Result response={response} />}
+          </section>
+        )}
+      </div>
     </>
   );
 }

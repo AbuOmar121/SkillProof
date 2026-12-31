@@ -16,3 +16,6 @@ node_modules/
 target/
 dist/
 .env
+
+# Local screenshots from the layout check
+prototype/e2e/shots/

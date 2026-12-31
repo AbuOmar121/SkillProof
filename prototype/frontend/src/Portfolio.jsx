@@ -1,4 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
+import DataTable from './components/DataTable';
+import DetailList from './components/DetailList';
+import EmptyState from './components/EmptyState';
 import { useLoad } from './useApi';
 import { Badge, Status } from './ui';
 
@@ -8,20 +11,15 @@ export function Portfolio({ call }) {
     <>
       <h1>My portfolio</h1>
       <Status data={data} error={error} />
-      {data?.length === 0 && <p>No credentials yet.</p>}
+      {data?.length === 0 && <EmptyState>No credentials yet.</EmptyState>}
       {data?.length > 0 && (
-        <table>
-          <thead><tr><th>Competency</th><th>Issuer</th><th>Level</th><th>Valid until</th><th>Status</th></tr></thead>
-          <tbody>
-            {data.map((c) => (
-              <tr key={c.id}>
-                <td><Link to={`/portfolio/${c.id}`}>{c.competency}</Link></td>
-                <td>{c.issuer}</td><td>{c.level}</td><td>{c.validUntil || 'No end date'}</td>
-                <td><Badge state={c.state} /></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <DataTable variant="credentials" rows={data} rowKey={(c) => c.id} columns={[
+          { title: 'Competency', cell: (c) => <Link to={`/portfolio/${c.id}`}>{c.competency}</Link> },
+          { title: 'Issuer', cell: (c) => c.issuer },
+          { title: 'Level', cell: (c) => c.level },
+          { title: 'Valid until', cell: (c) => c.validUntil || 'No end date' },
+          { title: 'Status', cell: (c) => <Badge state={c.state} /> },
+        ]} />
       )}
     </>
   );
@@ -34,23 +32,27 @@ export function CredentialDetail({ call }) {
   const c = data.credential;
   return (
     <>
-      <p><Link to="/portfolio">Back to portfolio</Link></p>
+      <p><Link className="back" to="/portfolio">Back to portfolio</Link></p>
       <h1>{c.competency}</h1>
-      <p><Badge state={c.state} /></p>
-      <p>{c.issuer} · {c.level} · {c.validFrom} to {c.validUntil || 'no end date'}</p>
+      <div className="panel">
+        <Badge state={c.state} />
+        <DetailList items={[
+          ['Issuer', c.issuer],
+          ['Level', c.level],
+          ['Valid', `${c.validFrom} to ${c.validUntil || 'no end date'}`],
+        ]} />
+      </div>
       <h2>Description</h2>
       <p>{data.competencyDescription}</p>
       <h2>Evidence summary</h2>
-      <table>
-        <thead><tr><th>Type</th><th>Title</th><th>Date</th><th>Assessor</th></tr></thead>
-        <tbody>
-          {data.evidence.map((e, i) => (
-            <tr key={i}><td>{e.type}</td><td>{e.title}</td><td>{e.date}</td><td>{e.assessor}</td></tr>
-          ))}
-        </tbody>
-      </table>
+      <DataTable rows={data.evidence} columns={[
+        { title: 'Type', cell: (e) => e.type },
+        { title: 'Title', cell: (e) => e.title },
+        { title: 'Date', cell: (e) => e.date },
+        { title: 'Assessor', cell: (e) => e.assessor },
+      ]} />
       <h2>Status history</h2>
-      <ul>{data.history.map((h) => <li key={h}>{h}</li>)}</ul>
+      <ol className="timeline">{data.history.map((h) => <li key={h}>{h}</li>)}</ol>
       <details>
         <summary>View JSON</summary>
         <p>Inspired by W3C Verifiable Credentials 2.0; not signed and not a compliant credential.</p>

@@ -41,6 +41,8 @@ Each increment is one `feat/<slug>` branch and includes at least one test for th
 | B6 | `feat/extras` | Extra stage, in the order above | Each added FR passes its acceptance criterion |
 | B7 | `feat/package` | Clean-start run, end-to-end script, screenshots | Brief §18 path passes on a fresh database |
 
+| B8 | `feat/ui-refactor` | Responsive visual redesign; no behaviour change. Phases 0–8 in [UI_REFACTORING_PLAN.md](../docs/UI_REFACTORING_PLAN.md) | No overflow at 320 px; demonstration and layout checks pass |
+
 B1 to B5 give a demonstrable system. If time runs short, stop after B5.
 
 ## Schedule
@@ -99,3 +101,16 @@ B1 to B5 give a demonstrable system. If time runs short, stop after B5.
   - G-14 resolved: *valid from* cannot be in the future.
   - Closed two gaps found in a check against the High-priority list: the JSON view (FR-19, FR-17) and attaching an evidence file name and hash in the screen (FR-13). **All 32 core FRs are now implemented.**
   - For T6.1: issuer history covers events on the organisation's competencies and credentials only; verifier checks are not shown to issuers.
+- B7 `feat/package`: done 31 December 2026, ahead of B6. From a fresh clone of the branch: images built without cache, the stack started on an empty database, 49 backend tests passed and `prototype/e2e/demo.mjs` passed (brief §18 path, plus verifier registration, `UNVERIFIED` and consent withdrawal). It saves 21 screenshots to `diagrams/manual/`.
+  - Host ports are now configurable (`WEB_PORT`, `API_PORT`); the defaults are unchanged.
+  - B6 (extras) is deferred until the report and manual are finished; anything still unbuilt goes into 7.4.
+- B8 `feat/ui-refactor`: plan approved 31 December 2026; open questions take the defaults in its §10. Phase 0 done: on the unchanged screens 49 backend tests and `demo.mjs` passed on a separate stack; `layout.mjs` recorded the requests sent and found horizontal overflow in 38 of 195 checks. Screenshots are local, in `prototype/e2e/shots/baseline/`.
+  - Phase 1 done: design tokens and new base styles; `styles.css` replaced by `src/styles/`; favicon and theme colour. No markup or behaviour change. `demo.mjs` passed on a fresh stack and the requests sent are unchanged. Overflow is down from 38 to 35 of 195 checks; phase 3 removes the rest.
+  - Phase 2 done: `components/AppShell.jsx` holds the header and menu (sidebar from 768 px, drawer below) with a skip link and safe-area padding. Menu items and routes are unchanged. `demo.mjs` passed on a fresh stack, requests unchanged, and new phone-menu checks pass for all four roles. Table overflow remains for phase 3 (33 of 195 screen checks).
+  - Phase 3 done: shared `DataTable`, `DetailList`, `SelectField`, `Alert` and `EmptyState` in `components/`. Tables turn into cards when their own space is under 40rem (a container query, so tablets get cards too, unlike §5 of the UI plan). No horizontal overflow on any screen from 320 to 1440 px; requests unchanged; `demo.mjs` passed on a fresh stack. `PageHeader` and `Steps` will be added by the page phases that first need them.
+  - Phase 4 done: learner pages. Tappable portfolio cards, credential header and history timeline, step indicator, selectable option cards, consent box, a hint saying why Review is disabled, and share cards with status badges. Consent rules, button conditions, steps and requests are unchanged; `demo.mjs` passed on a fresh stack. No `PageHeader`: only one screen needed a back link.
+  - Phase 5 done: verifier page. Large result banner for the four statuses, the opened share as its own section (beside the list from 1024 px), and the page scrolls to an opened share, a result or a refusal. The layout check now fails if any of these is off screen or if a share survives a refusal. Requests unchanged; `demo.mjs` passed on a fresh stack.
+  - Phase 6 done: issuer pages. Level chips and a side-by-side form from 1280 px, issuance in Award and Evidence cards with a step indicator, evidence items with a Remove button and a hint saying what is missing, and a revoke confirmation that takes focus, scrolls into view and returns focus on Cancel. Field names, validation and requests unchanged; `demo.mjs` passed on a fresh stack.
+  - Phase 7 done: sign in and registration (shared card, password hint), dashboard shortcut cards limited to the role's menu, and audit history (filter card, compact events on narrow screens, sticky table header). The old horizontal-scroll rule on the content area is gone. Requests unchanged; `demo.mjs` passed on a fresh stack. Phase 8 (accessibility, devices, screenshots, T5.7) remains.
+  - Phase 8 done except real devices: accessibility checks added to `layout.mjs`; keyboard walk (date fields now show focus); Chrome, Firefox and WebKitGTK checked; the 21 screenshots in `diagrams/manual/` retaken; T5.7 updated. Results and untested items in §11 of the UI plan (G-15).
+

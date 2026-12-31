@@ -84,7 +84,7 @@ executive summary, glossary, references and lists of figures/tables depend on ev
 | 3 | Software Requirements Specification | 3.0 (3.1 – 3.9) | 8 | `tasks-done/phase-3-srs/` | ✅ Drafted, in Word |
 | 4 | System Analysis | 4.0 (4.1 – 4.2) | 6 | `tasks-done/phase-4-system-analysis/` | ✅ Drafted, not yet in Word |
 | 5 | System Design | 5.0 (5.1 – 5.4) | 7 | `tasks-done/phase-5-system-design/` | ✅ Drafted, not yet in Word |
-| 6 | Implementation & User Manual (bonus) | 6.0, 7.0 | 5 | `tasks-done/phase-6-implementation-and-manual/` | ⏳ Not started |
+| 6 | Implementation & User Manual (bonus) | 6.0, 7.0 | 5 | `tasks-done/phase-6-implementation-and-manual/` | 🔄 T6.1–T6.4 drafted, T6.5 not started |
 | 7 | Front Matter & Finalization | Cover, History, AI, Exec Summary, Glossary, TOC, 8.0, Checklist | 5 | `tasks-done/phase-7-front-matter-and-finalization/` | ⏳ Not started |
 
 **Current scope:** Phases 1–5 (chapters 1.0–5.0) are drafted. Phases 6–7 are planned in the task index below; their files do not exist yet.
@@ -178,7 +178,7 @@ them in commit messages (`docs(T3.5): ...`).
 | T6.4 | Database Implementation & Seed Data | 6.5 | [T6.4-database-implementation.md](tasks-done/phase-6-implementation-and-manual/T6.4-database-implementation.md) |
 | T6.5 | User Manual | 7.1 – 7.5 | [T6.5-user-manual.md](tasks-done/phase-6-implementation-and-manual/T6.5-user-manual.md) |
 
-Prototype code increments (B1–B8) are tracked in [phase-6-implementation.md](implementation-plans/phase-6-implementation.md). B8, the visual redesign, follows [UI_REFACTORING_PLAN.md](docs/UI_REFACTORING_PLAN.md); it will make the screenshots in `diagrams/manual/` out of date.
+Prototype code increments (B1–B8) are tracked in [phase-6-implementation.md](implementation-plans/phase-6-implementation.md). B8, the visual redesign, follows [UI_REFACTORING_PLAN.md](docs/UI_REFACTORING_PLAN.md); the screenshots in `diagrams/manual/` were retaken after it.
 
 ### Phase 7 — Front Matter & Finalization
 | ID | Task | Template § | File |
@@ -276,7 +276,7 @@ If time runs short: **drop the prototype first** (it is a bonus), never the anal
 | G-2 | Confirm assumptions A-01…A-19 | Team + supervisor | Yes (content accuracy) |
 | G-3 | Phase 1–3 diagrams are in `finalSkillProof.merged.docx`. Images for Chapters 4 and 5 are in `diagrams/phase-4/` and `diagrams/phase-5/`, the updated Figure 3-1 in `diagrams/figure-3-1-context.png`; none are in Word yet. | Team | Yes |
 | G-4 | Requirement-gathering methods: only document analysis + prototyping are claimed. Do **not** claim interviews/questionnaires unless they actually happen (template §3.2 rule). | Team | Yes (honesty) |
-| G-5 | Phase 6 describes the *planned* prototype. If it is built, replace planned wording with what was actually built + screenshots; if not built, mark 6.0 and 7.0 "Not submitted" with justification. | Team | No (bonus) |
+| G-5 | The prototype is built and T6.1–T6.4 describe it with screenshots. Still open: the user manual (T6.5), and each member reading and running the code before the discussion. | Team | No (bonus) |
 | G-6 | NPV in brief (≈11,915) differs slightly from recomputation (11,948). Decide which figure and method to present. | Team | No |
 | G-7 | AI Use Declaration must list the AI tools actually used. | Team | Yes (integrity) |
 | G-8 | The Fursa cover, abstract, acknowledgments and author property are replaced with SkillProof content in `finalSkillProof.merged.docx` (26 December 2026). The older `finalSkillProof.docx` is kept by team decision, still contains the Fursa pages and must not be submitted. When Chapters 4–7 are added, extend the last paragraph of the abstract. | Team | Yes (submission) |

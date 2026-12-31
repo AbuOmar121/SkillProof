@@ -25,6 +25,8 @@ It needs a freshly seeded database (see Reset).
     SEED_PASSWORD=<value from ../.env> npm run demo
 
 Add `SHOTS=../../diagrams/manual` to save screenshots, and `BASE_URL=...` for another address.
+For the phone-sized set, reset the database and run again with `PHONE=1` and
+`SHOTS=../../diagrams/manual/phone`.
 
 ## Layout check
 Opens every screen at five widths with mocked data. It fails on horizontal overflow, low text

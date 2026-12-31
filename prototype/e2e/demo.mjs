@@ -1,6 +1,7 @@
 // Runs the demonstration path (project brief section 18) through the screens.
 // Needs a freshly seeded database. Usage:
-//   SEED_PASSWORD=... [BASE_URL=http://localhost:8088] [SHOTS=../../diagrams/manual] npm run demo
+//   SEED_PASSWORD=... [BASE_URL=http://localhost:8088] [SHOTS=../../diagrams/manual] [PHONE=1] npm run demo
+// PHONE=1 walks the same path on a phone-sized touch screen.
 import puppeteer from 'puppeteer';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -15,7 +16,11 @@ const evidence = join(mkdtempSync(join(tmpdir(), 'skillproof-')), 'evidence.txt'
 writeFileSync(evidence, 'Synthetic evidence file\n');
 
 // Set the size at launch: resizing later can leave the first screenshot tiled.
-const browser = await puppeteer.launch({ defaultViewport: { width: 1000, height: 750 } });
+const phone = Boolean(process.env.PHONE);
+const viewport = phone
+  ? { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true }
+  : { width: 1000, height: 750 };
+const browser = await puppeteer.launch({ defaultViewport: viewport });
 const page = await browser.newPage();
 const errors = [];
 // No colour fades or slides, so that a screenshot never catches one halfway.
@@ -46,13 +51,18 @@ async function shot(name) {
   if (!shots) return;
   shotNumber += 1;
   const number = String(shotNumber).padStart(2, '0');
+  // Move the pointer off the page, or the last thing clicked is pictured in its hover colour.
+  await page.mouse.move(0, 0);
+  // Chrome can tile its very first capture: take one, throw it away and let the page settle.
+  if (shotNumber === 1) await page.screenshot({ fullPage: true });
+  await new Promise((resolve) => setTimeout(resolve, 500));
   // A picture of a scrolled page would show the sticky menu halfway down.
   await page.evaluate(() => window.scrollTo(0, 0));
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   // Chrome sometimes returns only the window; the height is in the PNG header, so check and retry.
   for (let attempt = 1; ; attempt += 1) {
     const image = await page.screenshot({ path: join(shots, `m-${number}-${name}.png`), fullPage: true });
-    if (Buffer.from(image).readUInt32BE(20) >= height) return;
+    if (Buffer.from(image).readUInt32BE(20) >= height * (viewport.deviceScaleFactor || 1)) return;
     if (attempt === 5) throw new Error(`Screenshot ${name} is shorter than the page`);
     await new Promise((resolve) => setTimeout(resolve, 300));
   }
@@ -217,6 +227,23 @@ async function run() {
   }
   await shot('audit-history');
   step('audit history is complete');
+
+  // Screens the path above does not stop on. Added at the end so that earlier numbers stay the same.
+  await click('Dashboard', 'nav');
+  await see('Welcome,');
+  await shot('admin-dashboard');
+  await as('learner01');
+  await shot('learner-dashboard');
+  await click('My portfolio', 'nav');
+  await see('Revoked');
+  await shot('portfolio-revoked');
+  await as('verifier01');
+  await shot('verifier-dashboard');
+  if (phone) {
+    await page.click('.menu-button');
+    await page.waitForSelector('.sidebar.open');
+    await shot('phone-menu');
+  }
 
   if (errors.length) throw new Error('Page errors: ' + errors.join(' | '));
   console.log('Demonstration path passed.');

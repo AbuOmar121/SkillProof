@@ -4,35 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
-import org.testcontainers.containers.MySQLContainer;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = {"skillproof.seed.enabled=true", "skillproof.seed.password=test-only-password1"})
-class DatabaseSetupTest {
-    static final MySQLContainer<?> MYSQL = new MySQLContainer<>("mysql:8.4")
-            .withDatabaseName("skillproof")
-            .withUrlParam("allowPublicKeyRetrieval", "true")
-            .withUrlParam("useSSL", "false");
-
-    static {
-        MYSQL.start();
-    }
-
-    @DynamicPropertySource
-    static void database(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", MYSQL::getJdbcUrl);
-        registry.add("APP_DB_PASSWORD", () -> "test-only-app");
-        registry.add("DB_MIGRATION_PASSWORD", MYSQL::getPassword);
-    }
-
-    @Autowired JdbcTemplate jdbc;
-    @Autowired TestRestTemplate http;
+class DatabaseSetupTest extends IntegrationTest {
 
     @Test
     void applicationConnectsWithTheRestrictedAccount() {
@@ -46,7 +19,8 @@ class DatabaseSetupTest {
 
     @Test
     void seedCreatesSyntheticUsersOnly() {
-        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM app_user", Integer.class)).isEqualTo(7);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM app_user WHERE email REGEXP "
+                + "'^(admin|staff|learner|verifier)0[12]@example[.]test$'", Integer.class)).isEqualTo(7);
         assertThat(jdbc.queryForObject(
                 "SELECT COUNT(*) FROM app_user WHERE email NOT LIKE '%@example.test'", Integer.class)).isZero();
     }

@@ -17,6 +17,7 @@ services:
       DB_URL: jdbc:mysql://db:3306/skillproof?connectionTimeZone=UTC&allowPublicKeyRetrieval=true&useSSL=false
       DB_MIGRATION_PASSWORD: ${DB_ROOT_PASSWORD}
       APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set it in .env}
+      JWT_SECRET: ${JWT_SECRET:?set it in .env}
       SEED_ENABLED: ${SEED_ENABLED:-true}
       SEED_PASSWORD: ${SEED_PASSWORD:?set it in .env}
     depends_on:

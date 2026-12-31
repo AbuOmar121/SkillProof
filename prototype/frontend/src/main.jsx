@@ -1,24 +1,61 @@
-import { StrictMode, useEffect, useState } from 'react';
+import { StrictMode, useCallback, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom';
+import { clearSession, loadSession, saveSession } from './api';
+import Dashboard from './Dashboard';
+import Register from './Register';
+import SignIn from './SignIn';
+import './styles.css';
 
 function App() {
-  const [status, setStatus] = useState('Checking…');
-  useEffect(() => {
-    fetch('/api/health')
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((h) => setStatus(`Server ${h.status}, database ${h.database}`))
-      .catch(() => setStatus('Server is not reachable'));
+  const [session, setSession] = useState(loadSession);
+
+  const signIn = useCallback((next) => {
+    saveSession(next);
+    setSession(next);
   }, []);
+  const signOut = useCallback(() => {
+    clearSession();
+    setSession(null);
+  }, []);
+
   return (
-    <main>
-      <h1>SkillProof</h1>
-      <p role="status">{status}</p>
-    </main>
+    <>
+      <header>
+        <strong>SkillProof</strong>
+        {session && (
+          <span>
+            {session.fullName} · <button className="link" onClick={signOut}>Sign out</button>
+          </span>
+        )}
+      </header>
+      {session ? (
+        <div className="shell">
+          <nav aria-label="Main">
+            <NavLink to="/">Dashboard</NavLink>
+          </nav>
+          <main>
+            <Routes>
+              <Route path="/" element={<Dashboard session={session} onExpired={signOut} />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </main>
+        </div>
+      ) : (
+        <Routes>
+          <Route path="/sign-in" element={<SignIn onSignIn={signIn} />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="*" element={<Navigate to="/sign-in" replace />} />
+        </Routes>
+      )}
+    </>
   );
 }
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>,
 );

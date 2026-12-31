@@ -83,3 +83,6 @@ B1 to B5 give a demonstrable system. If time runs short, stop after B5.
 ## Result
 - Status: In progress
 - B1 `feat/skeleton`: done 31 December 2026. 5 tests pass; the Compose stack starts from an empty database. Flyway warns that MySQL 8.4 is newer than the version it was tested with; both migrations apply.
+- B2 `feat/auth`: done 31 December 2026. 26 backend tests pass; sign-in for all four roles and verifier registration were checked in a headless browser.
+  - Lockout after failed sign-ins (FR-06) is left to B6.
+  - For T6.1, differences from Chapter 5: `AuditRecorder` has an extra `record` method that takes the actor (sign-in and registration happen before a user is signed in); audit rows are written with `JdbcTemplate`, not a JPA entity; role rules are set per URL prefix, with method-level checks to follow on the services.

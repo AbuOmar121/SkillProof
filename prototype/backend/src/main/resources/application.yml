@@ -1,4 +1,10 @@
 spring:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate.jdbc.time_zone: UTC
   datasource:
     url: ${DB_URL:jdbc:mysql://localhost:3306/skillproof?connectionTimeZone=UTC&allowPublicKeyRetrieval=true&useSSL=false}
     username: skillproof_app
@@ -12,6 +18,9 @@ spring:
       appDbPassword: ${APP_DB_PASSWORD}
 
 skillproof:
+  jwt:
+    # At least 32 bytes; signs session tokens (HS256).
+    secret: ${JWT_SECRET}
   seed:
     enabled: ${SEED_ENABLED:false}
     password: ${SEED_PASSWORD:}

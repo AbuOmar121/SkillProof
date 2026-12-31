@@ -9,7 +9,7 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,13 +18,15 @@ import org.springframework.transaction.annotation.Transactional;
 @ConditionalOnProperty(name = "skillproof.seed.enabled", havingValue = "true")
 public class SeedData implements ApplicationRunner {
     private final JdbcTemplate jdbc;
+    private final PasswordEncoder passwords;
     private final String password;
 
-    public SeedData(JdbcTemplate jdbc, @Value("${skillproof.seed.password}") String password) {
+    public SeedData(JdbcTemplate jdbc, PasswordEncoder passwords, @Value("${skillproof.seed.password}") String password) {
         if (password.length() < 8) {
             throw new IllegalStateException("SEED_PASSWORD must have at least 8 characters");
         }
         this.jdbc = jdbc;
+        this.passwords = passwords;
         this.password = password;
     }
 
@@ -34,7 +36,7 @@ public class SeedData implements ApplicationRunner {
         if (jdbc.queryForObject("SELECT COUNT(*) FROM app_user", Integer.class) > 0) {
             return;
         }
-        String hash = new BCryptPasswordEncoder(10).encode(password);
+        String hash = passwords.encode(password);
 
         user("Admin Test 01", "admin01@example.test", "ADMIN", hash);
         String computing = organisation("Computing Department (synthetic)", "DEPARTMENT", "computing@example.test");

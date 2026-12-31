@@ -14,7 +14,9 @@ import Verify from './Verify';
 import Dashboard from './Dashboard';
 import Register from './Register';
 import SignIn from './SignIn';
-import './styles.css';
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/components.css';
 
 const MENUS = {
   ISSUER_STAFF: [['/competencies', 'Competencies'], ['/issue', 'Issue credential'], ['/credentials', 'Credentials'], ['/history', 'Audit history']],

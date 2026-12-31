@@ -105,3 +105,4 @@ B1 to B5 give a demonstrable system. If time runs short, stop after B5.
   - Host ports are now configurable (`WEB_PORT`, `API_PORT`); the defaults are unchanged.
   - B6 (extras) is deferred until the report and manual are finished; anything still unbuilt goes into 7.4.
 - B8 `feat/ui-refactor`: plan approved 31 December 2026; open questions take the defaults in its §10. Phase 0 done: on the unchanged screens 49 backend tests and `demo.mjs` passed on a separate stack; `layout.mjs` recorded the requests sent and found horizontal overflow in 38 of 195 checks. Screenshots are local, in `prototype/e2e/shots/baseline/`.
+  - Phase 1 done: design tokens and new base styles; `styles.css` replaced by `src/styles/`; favicon and theme colour. No markup or behaviour change. `demo.mjs` passed on a fresh stack and the requests sent are unchanged. Overflow is down from 38 to 35 of 195 checks; phase 3 removes the rest.

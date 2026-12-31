@@ -4,7 +4,7 @@
 |---|---|
 | Scope | `prototype/frontend` (presentation layer only) |
 | Date | 31 December 2026 |
-| Status | Approved 31 December 2026; open questions (§10) take their defaults. Phase 0 done. |
+| Status | Approved 31 December 2026; open questions (§10) take their defaults. Phases 0–1 done. |
 
 ## 1. Executive Summary
 

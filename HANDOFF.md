@@ -285,4 +285,5 @@ If time runs short: **drop the prototype first** (it is a bonus), never the anal
 | G-11 | Resolved 31 December 2026 (team): stored lifecycle state and verification result are separate; see T4.2. | Team | No |
 | G-12 | Resolved 31 December 2026 (team): FR-30, UC-09 and A-12 amended; supervisor confirmation of A-12 still pending. The Word file still has the old wording. | Team | Yes (Word file) |
 | G-13 | Resolved 31 December 2026 (team) in T3.1, with a fifth flow (received shares, FR-29). Figure 3-1 and the Word file still to be updated. | Team | Yes (Word file) |
+| G-15 | The redesigned screens were checked in Chrome, Firefox 162 and WebKitGTK 2.54 on a Linux computer. They were **not** tried on an Android phone, an iPhone, Safari, Edge or with a screen reader. Do not claim these (NFR-O1) until someone does them. | Team | No (honesty) |
 | G-14 | Resolved 31 December 2026 (team): *valid from* cannot be in the future. FR-14, UC-04, Section 4.1.4 and the prototype are updated; the Word file still has the old wording. | Team | Yes (Word file) |

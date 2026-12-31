@@ -4,7 +4,7 @@
 |---|---|
 | Scope | `prototype/frontend` (presentation layer only) |
 | Date | 31 December 2026 |
-| Status | Approved 31 December 2026; open questions (§10) take their defaults. Phases 0–7 done. |
+| Status | Approved 31 December 2026; open questions (§10) take their defaults. Phases 0–8 done, except testing on real devices (§11). |
 
 ## 1. Executive Summary
 
@@ -467,3 +467,23 @@ These need their own decision and are not part of a visual refactoring.
 4. "Today" in the date limits is computed in UTC, so shortly after local midnight it can be the previous day in Jordan.
 5. Competency and evidence descriptions use one-line inputs. A multi-line field would allow line breaks into stored data, so it is left for approval.
 6. Server field errors on Issue, Share, Competencies and Revoke are joined into one message rather than shown beside each field (NFR-U4).
+
+## 11. Results (31 December 2026)
+
+| Check | Result |
+|---|---|
+| Demonstration path (`demo.mjs`), fresh database | Passed |
+| Requests sent by the screens | Same as before the redesign |
+| Horizontal overflow, 320–1440 px | None (38 of 195 checks overflowed before) |
+| Text contrast, control names, headings, unique IDs | Passed on every screen and state at 360, 768 and 1440 px |
+| Keyboard, all screens at 360 and 1280 px | Every control reached with visible focus, after fixing date fields |
+| Phone held sideways (740 × 320) | Menu scrolls to its last line |
+| Chrome (headless) | Passed |
+| Firefox 162 (headless, without touch imitation) | Passed |
+| WebKitGTK 2.54 at 360, 768 and 1280 px | No overflow, menu and card taps work. This is Safari's engine, **not Safari** |
+| Android phone, iPhone, Safari, Edge | **Not tested** |
+| Screen reader | **Not tested**; only the browser's accessibility tree was inspected |
+| Screen widths 1920 px and 200 % zoom | Not tested separately |
+
+To try a phone: on Android, connect by USB and run `adb reverse tcp:8088 tcp:8088`, then open `http://localhost:8088`. An iPhone needs an HTTPS tunnel that the team approves (risk R9).
+

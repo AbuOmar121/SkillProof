@@ -69,4 +69,16 @@ public class Credential {
     public UUID getLearnerId() {
         return learnerId;
     }
+
+    public UUID getOrganisationId() {
+        return organisationId;
+    }
+
+    public LocalDate getValidUntil() {
+        return validUntil;
+    }
+
+    public boolean isRevoked() {
+        return "REVOKED".equals(lifecycleState);
+    }
 }

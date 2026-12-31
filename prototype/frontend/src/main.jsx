@@ -6,7 +6,10 @@ import Competencies from './Competencies';
 import Credentials from './Credentials';
 import Issue from './Issue';
 import { CredentialDetail, Portfolio } from './Portfolio';
+import Share from './Share';
+import Shares from './Shares';
 import { useCall } from './useApi';
+import Verify from './Verify';
 import Dashboard from './Dashboard';
 import Register from './Register';
 import SignIn from './SignIn';
@@ -14,7 +17,8 @@ import './styles.css';
 
 const MENUS = {
   ISSUER_STAFF: [['/competencies', 'Competencies'], ['/issue', 'Issue credential'], ['/credentials', 'Credentials']],
-  LEARNER: [['/portfolio', 'My portfolio']],
+  LEARNER: [['/portfolio', 'My portfolio'], ['/share', 'Share'], ['/shares', 'My shares']],
+  VERIFIER: [['/received', 'Received shares']],
 };
 
 function Workspace({ session, onExpired }) {
@@ -35,6 +39,9 @@ function Workspace({ session, onExpired }) {
           {staff && <Route path="/credentials" element={<Credentials call={call} />} />}
           {learner && <Route path="/portfolio" element={<Portfolio call={call} />} />}
           {learner && <Route path="/portfolio/:id" element={<CredentialDetail call={call} />} />}
+          {learner && <Route path="/share" element={<Share call={call} />} />}
+          {learner && <Route path="/shares" element={<Shares call={call} />} />}
+          {session.role === 'VERIFIER' && <Route path="/received" element={<Verify call={call} />} />}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

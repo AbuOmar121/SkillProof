@@ -283,3 +283,4 @@ If time runs short: **drop the prototype first** (it is a bonus), never the anal
 | G-11 | Resolved 31 December 2026 (team): stored lifecycle state and verification result are separate; see T4.2. | Team | No |
 | G-12 | Resolved 31 December 2026 (team): FR-30, UC-09 and A-12 amended; supervisor confirmation of A-12 still pending. The Word file still has the old wording. | Team | Yes (Word file) |
 | G-13 | Resolved 31 December 2026 (team) in T3.1, with a fifth flow (received shares, FR-29). Figure 3-1 and the Word file still to be updated. | Team | Yes (Word file) |
+| G-14 | FR-31 has no rule for a future *valid from*: a credential that is not yet valid verifies as `VALID`. Issuance accepts a future date (FR-14). Decide: forbid future dates at issuance (simplest), or define the result. The prototype follows FR-31 as written. | Team + supervisor | Yes (content accuracy) |

@@ -90,3 +90,7 @@ B1 to B5 give a demonstrable system. If time runs short, stop after B5.
   - Core FRs covered: 07, 08, 11–16, 18, 19, 21. Not yet: notifications (FR-48), JSON view, competency edit and archive, filters.
   - Table 5-9 in T5.4 updated: added `GET /api/competencies`, `/api/credentials` and `/api/portfolio/{id}`; removed `/api/issuance/levels` (levels come with the options). `selectLearnerAndCompetency` is therefore handled in the browser.
   - For T6.1: list and detail pages read through `JdbcTemplate` queries (`CredentialViews`); the design showed only repositories.
+- B4 `feat/consent-verify`: done 31 December 2026. 43 backend tests pass, including every row of Tables 4-6 and 4-7; share, verify, history and withdrawal were checked in a headless browser.
+  - Core FRs covered: 22–27, 29–34; also FR-28 (history) and grant expiry at access time (FR-39).
+  - For T6.1: the grant access check is in `VerificationService`, not `AccessPolicy`; the grant list gives the verifier the share code so that opening from the list is audited.
+  - Open: G-14 (future *valid from*).

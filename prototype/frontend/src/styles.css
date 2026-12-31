@@ -33,3 +33,10 @@ button.link.dark { color: #14508c; }
 .badge.expired { color: #7a4f00; background: #fff0c2; }
 .badge.revoked { color: #9b1c1c; background: #fde3e3; }
 main { overflow-x: auto; }
+label.check { display: flex; gap: 0.5rem; align-items: flex-start; font-weight: normal; }
+label.check input { width: auto; margin-top: 0.25rem; }
+.code { font-family: ui-monospace, monospace; letter-spacing: 0.08em; }
+button.danger { background: #9b1c1c; }
+.badge.result { display: inline-block; font-size: 1.4rem; }
+.badge.valid { color: #146c2e; background: #e3f4e6; }
+.badge.unverified { color: #444d56; background: #e6e8eb; }

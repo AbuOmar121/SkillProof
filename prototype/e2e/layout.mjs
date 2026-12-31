@@ -280,24 +280,40 @@ const FLOWS = [
   ['verifier', 'VERIFIER', async ({ page, go, see, click, state }) => {
     await go('/', 'Welcome,');
     await state('dashboard');
+    const onScreen = async (selector) => {
+      try {
+        await page.waitForFunction((s) => {
+          const box = document.querySelector(s).getBoundingClientRect();
+          // Something taller than the screen only has to start in its upper half.
+          return box.top >= 0 && (box.bottom <= innerHeight + 1 || (box.height > innerHeight && box.top < innerHeight / 2));
+        }, { timeout: 3000 }, selector);
+      } catch {
+        throw new Error(selector + ' is not on screen without scrolling');
+      }
+    };
     await go('/received', 'Application for a junior');
     await state('received');
     await click('Open', 'tbody');
     await see('Shared credentials');
+    await onScreen('.opened');
     await state('opened');
     await click('Verify');
     await see('✔ VALID');
+    await onScreen('.outcome');
     await state('valid');
     for (const result of ['EXPIRED', 'REVOKED', 'UNVERIFIED']) {
       await page.$eval('#identifier', (n) => n.select());
       await page.type('#identifier', result.toLowerCase());
       await click('Check');
       await see(' ' + result);
+      await onScreen('.outcome');
       await state(result.toLowerCase());
     }
     await page.type('#code', 'REFUSED');
     await click('Open', 'form');
     await see('Access denied');
+    await onScreen('[role=alert]');
+    if (await page.$('.opened, .badge.result')) throw new Error('A share is still shown after a refusal');
     await state('refused');
   }],
   ['admin', 'ADMIN', async ({ go, state }) => {

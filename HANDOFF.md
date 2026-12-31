@@ -8,7 +8,7 @@
 > - **Project brief (source of truth for the idea):** [SkillProof_Agent_Ready_Project_Brief.md](SkillProof_Agent_Ready_Project_Brief.md)
 > - **Document template (source of truth for structure):** [Systems_Analysis_and_Design_Documentation_Template.md](Systems_Analysis_and_Design_Documentation_Template.md)
 > - **Working rules (commits, task workflow):** [CLAUDE.md](CLAUDE.md)
-> - **Final deliverable:** `finalSkillProof.merged.docx` — built on the team's Word template. Chapters 1–3 (Phases 1–3) were transferred on 26 December 2026; the untouched template is kept as `finalSkillProof.template-backup.docx`. `SkillProof.docx` is the earlier draft.
+> - **Final deliverable:** `finalSkillProof.merged.docx` — built on the team's Word template. Chapters 1–3 were transferred on 26 December 2026 and Chapters 4–7 on 31 December 2026; the untouched template is kept as `finalSkillProof.template-backup.docx`. `SkillProof.docx` is the earlier draft.
 
 ---
 
@@ -274,16 +274,16 @@ If time runs short: **drop the prototype first** (it is a bonus), never the anal
 |---|---|---|---|
 | G-1 | Cover page: confirm the faculty (King Abdullah II School of Information Technology, taken from the Word template) and the five student names/IDs copied from `SkillProof.docx` (`221242` has only six digits). Figure 2-1 (org chart) still shows `[Supervisor name]` and `[Member 1–4]`. | Team | Yes (submission) |
 | G-2 | Confirm assumptions A-01…A-19 | Team + supervisor | Yes (content accuracy) |
-| G-3 | Phase 1–3 diagrams are in `finalSkillProof.merged.docx`. Images for Chapters 4 and 5 are in `diagrams/phase-4/` and `diagrams/phase-5/`, the updated Figure 3-1 in `diagrams/figure-3-1-context.png`; none are in Word yet. | Team | Yes |
+| G-3 | Resolved 31 December 2026: Chapters 4–7 with their diagrams and screenshots, the updated Figure 3-1 and the Chapter 3 amendments are in `finalSkillProof.merged.docx`. In Word, press Ctrl+A then F9 to refresh page numbers (they were computed with LibreOffice). Some wide diagrams (for example Figures 5-4, 5-7 and 5-11) have small text; landscape pages may be needed. | Team | Yes (check in Word) |
 | G-4 | Requirement-gathering methods: only document analysis + prototyping are claimed. Do **not** claim interviews/questionnaires unless they actually happen (template §3.2 rule). | Team | Yes (honesty) |
 | G-5 | The prototype is built and T6.1–T6.4 describe it with screenshots. Still open: a manual walk-through of the user manual, and each member reading and running the code before the discussion. | Team | No (bonus) |
 | G-6 | NPV in brief (≈11,915) differs slightly from recomputation (11,948). Decide which figure and method to present. | Team | No |
 | G-7 | AI Use Declaration must list the AI tools actually used. | Team | Yes (integrity) |
-| G-8 | The Fursa cover, abstract, acknowledgments and author property are replaced with SkillProof content in `finalSkillProof.merged.docx` (26 December 2026). The older `finalSkillProof.docx` is kept by team decision, still contains the Fursa pages and must not be submitted. When Chapters 4–7 are added, extend the last paragraph of the abstract. | Team | Yes (submission) |
+| G-8 | The Fursa cover, abstract, acknowledgments and author property are replaced with SkillProof content in `finalSkillProof.merged.docx` (26 December 2026). The older `finalSkillProof.docx` is kept by team decision, still contains the Fursa pages and must not be submitted. The last paragraph of the abstract now covers Chapters 4–7. | Team | Yes (submission) |
 | G-9 | Team size conflict: the task files (T1.3, T1.4, T1.6, T2.1, T2.2, T2.5) state **four** members and ≈ 720 person-hours; the new cover and the cover of `SkillProof.docx` list **five** students. | Team | Yes (content accuracy) |
 | G-10 | T3.2 and T3.8 state that GUI mockups (Section 5.4) were walked through with the team and supervisor, but Phase 5 has not started. Confirm it happened or reword. | Team | Yes (honesty) |
 | G-11 | Resolved 31 December 2026 (team): stored lifecycle state and verification result are separate; see T4.2. | Team | No |
-| G-12 | Resolved 31 December 2026 (team): FR-30, UC-09 and A-12 amended; supervisor confirmation of A-12 still pending. The Word file still has the old wording. | Team | Yes (Word file) |
-| G-13 | Resolved 31 December 2026 (team) in T3.1, with a fifth flow (received shares, FR-29). Figure 3-1 and the Word file still to be updated. | Team | Yes (Word file) |
+| G-12 | Resolved 31 December 2026 (team): FR-30, UC-09 and A-12 amended, also in the Word file; supervisor confirmation of A-12 still pending. | Team | No |
+| G-13 | Resolved 31 December 2026 (team) in T3.1, with a fifth flow (received shares, FR-29). Figure 3-1 and the Word file are updated. | Team | No |
 | G-15 | The redesigned screens were checked in Chrome, Firefox 162 and WebKitGTK 2.54 on a Linux computer. They were **not** tried on an Android phone, an iPhone, Safari, Edge or with a screen reader. Do not claim these (NFR-O1) until someone does them. | Team | No (honesty) |
-| G-14 | Resolved 31 December 2026 (team): *valid from* cannot be in the future. FR-14, UC-04, Section 4.1.4 and the prototype are updated; the Word file still has the old wording. | Team | Yes (Word file) |
+| G-14 | Resolved 31 December 2026 (team): *valid from* cannot be in the future. FR-14, UC-04, Section 4.1.4, the prototype and the Word file are updated. | Team | No |

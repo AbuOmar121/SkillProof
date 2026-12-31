@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/skillproof?connectionTimeZone=UTC&allowPublicKeyRetrieval=true&useSSL=false}
+    username: skillproof_app
+    password: ${APP_DB_PASSWORD}
+  flyway:
+    # Migrations run with a privileged account; the application itself does not.
+    url: ${spring.datasource.url}
+    user: ${DB_MIGRATION_USER:root}
+    password: ${DB_MIGRATION_PASSWORD}
+    placeholders:
+      appDbPassword: ${APP_DB_PASSWORD}
+
+skillproof:
+  seed:
+    enabled: ${SEED_ENABLED:false}
+    password: ${SEED_PASSWORD:}

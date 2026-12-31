@@ -1,0 +1,34 @@
+name: skillproof
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: skillproof
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set it in .env}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      retries: 30
+  api:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:mysql://db:3306/skillproof?connectionTimeZone=UTC&allowPublicKeyRetrieval=true&useSSL=false
+      DB_MIGRATION_PASSWORD: ${DB_ROOT_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set it in .env}
+      SEED_ENABLED: ${SEED_ENABLED:-true}
+      SEED_PASSWORD: ${SEED_PASSWORD:?set it in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+  web:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:8088:80"
+volumes:
+  db-data:

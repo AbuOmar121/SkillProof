@@ -81,4 +81,5 @@ B1 to B5 give a demonstrable system. If time runs short, stop after B5.
 | Assumptions A-01 … A-19 unconfirmed (G-2) | Built as documented |
 
 ## Result
-- Status: Not started
+- Status: In progress
+- B1 `feat/skeleton`: done 31 December 2026. 5 tests pass; the Compose stack starts from an empty database. Flyway warns that MySQL 8.4 is newer than the version it was tested with; both migrations apply.

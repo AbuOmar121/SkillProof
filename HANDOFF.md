@@ -178,6 +178,8 @@ them in commit messages (`docs(T3.5): ...`).
 | T6.4 | Database Implementation & Seed Data | 6.5 | [T6.4-database-implementation.md](tasks-done/phase-6-implementation-and-manual/T6.4-database-implementation.md) |
 | T6.5 | User Manual | 7.1 – 7.5 | [T6.5-user-manual.md](tasks-done/phase-6-implementation-and-manual/T6.5-user-manual.md) |
 
+Prototype code increments (B1–B8) are tracked in [phase-6-implementation.md](implementation-plans/phase-6-implementation.md). B8, the visual redesign, follows [UI_REFACTORING_PLAN.md](docs/UI_REFACTORING_PLAN.md); it will make the screenshots in `diagrams/manual/` out of date.
+
 ### Phase 7 — Front Matter & Finalization
 | ID | Task | Template § | File |
 |---|---|---|---|

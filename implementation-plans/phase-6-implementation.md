@@ -41,6 +41,8 @@ Each increment is one `feat/<slug>` branch and includes at least one test for th
 | B6 | `feat/extras` | Extra stage, in the order above | Each added FR passes its acceptance criterion |
 | B7 | `feat/package` | Clean-start run, end-to-end script, screenshots | Brief §18 path passes on a fresh database |
 
+| B8 | `feat/ui-refactor` | Responsive visual redesign; no behaviour change. Phases 0–8 in [UI_REFACTORING_PLAN.md](../docs/UI_REFACTORING_PLAN.md) | No overflow at 320 px; demonstration and layout checks pass |
+
 B1 to B5 give a demonstrable system. If time runs short, stop after B5.
 
 ## Schedule
@@ -102,3 +104,4 @@ B1 to B5 give a demonstrable system. If time runs short, stop after B5.
 - B7 `feat/package`: done 31 December 2026, ahead of B6. From a fresh clone of the branch: images built without cache, the stack started on an empty database, 49 backend tests passed and `prototype/e2e/demo.mjs` passed (brief §18 path, plus verifier registration, `UNVERIFIED` and consent withdrawal). It saves 21 screenshots to `diagrams/manual/`.
   - Host ports are now configurable (`WEB_PORT`, `API_PORT`); the defaults are unchanged.
   - B6 (extras) is deferred until the report and manual are finished; anything still unbuilt goes into 7.4.
+- B8 `feat/ui-refactor`: plan approved 31 December 2026; open questions take the defaults in its §10. Phase 0 done: on the unchanged screens 49 backend tests and `demo.mjs` passed on a separate stack; `layout.mjs` recorded the requests sent and found horizontal overflow in 38 of 195 checks. Screenshots are local, in `prototype/e2e/shots/baseline/`.

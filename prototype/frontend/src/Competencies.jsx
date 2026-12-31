@@ -27,26 +27,32 @@ export default function Competencies({ call }) {
   return (
     <>
       <h1>Competencies</h1>
-      <Status data={data} error={error} />
-      {data && (
-        <DataTable rows={data} rowKey={(c) => c.id} columns={[
-          { title: 'Title', cell: (c) => c.title },
-          { title: 'Category', cell: (c) => c.category },
-          { title: 'Version', cell: (c) => c.version },
-          { title: 'Levels', cell: (c) => c.levels.map((l) => l.name).join(', ') },
-        ]} />
-      )}
-      <h2>New competency</h2>
-      <form onSubmit={create} className="form">
-        <Field label="Title" name="title" required maxLength={160} />
-        <Field label="Description" name="description" required maxLength={2000} />
-        <Field label="Category" name="category" maxLength={80} />
-        <Field label="Evidence criteria" name="evidenceCriteria" required maxLength={2000} />
-        <Field label="Attainment levels, lowest first, separated by commas" name="levels" required
-          defaultValue="Foundation, Intermediate, Advanced" />
-        <Alert>{message}</Alert>
-        <button type="submit">Save</button>
-      </form>
+      <div className="catalogue">
+        <div>
+          <Status data={data} error={error} />
+          {data && (
+            <DataTable rows={data} rowKey={(c) => c.id} columns={[
+              { title: 'Title', cell: (c) => c.title },
+              { title: 'Category', cell: (c) => c.category },
+              { title: 'Version', cell: (c) => c.version },
+              { title: 'Levels', cell: (c) => <ul className="chips">{c.levels.map((l) => <li key={l.name}>{l.name}</li>)}</ul> },
+            ]} />
+          )}
+        </div>
+        <section className="panel form">
+          <h2>New competency</h2>
+          <form onSubmit={create}>
+            <Field label="Title" name="title" required maxLength={160} />
+            <Field label="Description" name="description" required maxLength={2000} />
+            <Field label="Category" name="category" maxLength={80} />
+            <Field label="Evidence criteria" name="evidenceCriteria" required maxLength={2000} />
+            <Field label="Attainment levels, lowest first, separated by commas" name="levels" required
+              defaultValue="Foundation, Intermediate, Advanced" />
+            <Alert>{message}</Alert>
+            <button type="submit">Save</button>
+          </form>
+        </section>
+      </div>
     </>
   );
 }

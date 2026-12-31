@@ -64,27 +64,27 @@ export default function Share({ call }) {
         <h1>Review and consent</h1>
         <Steps steps={STEPS} current={1} />
         <div className="form">
-        <DetailList items={[
-          ['Credentials', review.credentials.join(', ')],
-          ['Verifier', review.verifier],
-          ['Purpose', review.purpose],
-          ['Visible to the verifier', review.visibleFields.join(', ')],
-          ['Access ends', review.endDate],
-        ]} />
-          <div className="consent">
-            <label className="check">
-              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-              I explicitly consent to share these details with this verifier for this purpose.
-            </label>
-          </div>
-        <Alert>{message}</Alert>
-        <p>
-          <button className="secondary" onClick={() => { setReview(null); setConsent(false); }}>Back</button>{' '}
-          <button disabled={!consent}
-            onClick={() => run(async () => setCode((await call('/shares', { body: { ...request, consent } })).shareCode))}>
-            Confirm share
-          </button>
-        </p>
+          <DetailList items={[
+            ['Credentials', review.credentials.join(', ')],
+            ['Verifier', review.verifier],
+            ['Purpose', review.purpose],
+            ['Visible to the verifier', review.visibleFields.join(', ')],
+            ['Access ends', review.endDate],
+          ]} />
+            <div className="consent">
+              <label className="check">
+                <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                I explicitly consent to share these details with this verifier for this purpose.
+              </label>
+            </div>
+          <Alert>{message}</Alert>
+          <p>
+            <button className="secondary" onClick={() => { setReview(null); setConsent(false); }}>Back</button>{' '}
+            <button disabled={!consent}
+              onClick={() => run(async () => setCode((await call('/shares', { body: { ...request, consent } })).shareCode))}>
+              Confirm share
+            </button>
+          </p>
         </div>
       </>
     );

@@ -159,8 +159,19 @@ async function flow(name, role, width, run, { empty = false } = {}) {
     }
   };
 
+  const onScreen = async (selector) => {
+    try {
+      await page.waitForFunction((s) => {
+        const box = document.querySelector(s).getBoundingClientRect();
+        // Something taller than the screen only has to start in its upper half.
+        return box.top >= 0 && (box.bottom <= innerHeight + 1 || (box.height > innerHeight && box.top < innerHeight / 2));
+      }, { timeout: 3000 }, selector);
+    } catch {
+      throw new Error(selector + ' is not on screen without scrolling');
+    }
+  };
   try {
-    await run({ page, go, see, click, state, confirmWith: (value) => { accept = value; } });
+    await run({ page, go, see, click, state, onScreen, confirmWith: (value) => { accept = value; } });
   } catch (e) {
     errors.push(`${name} at ${width}: ${e.message}`);
   }
@@ -188,7 +199,7 @@ const FLOWS = [
     await see('already registered');
     await state('register-error');
   }],
-  ['issuer', 'ISSUER_STAFF', async ({ page, go, see, click, state }) => {
+  ['issuer', 'ISSUER_STAFF', async ({ page, go, see, click, state, onScreen }) => {
     await go('/', 'Welcome,');
     await state('dashboard');
     await go('/competencies', 'Computing');
@@ -224,13 +235,26 @@ const FLOWS = [
     await state('issue-done');
     await go('/credentials', 'Version Control');
     await state('credentials');
+    const focused = async (what, condition) => {
+      try {
+        await page.waitForFunction(condition, { timeout: 3000 });
+      } catch {
+        throw new Error('Revocation: ' + what);
+      }
+    };
+    await click('Revoke', 'tbody');
+    await focused('the confirmation did not take focus', () => document.activeElement.matches('.panel.warning'));
+    await click('Cancel');
+    await focused('Cancel did not return focus', () => document.activeElement.matches('tbody button'));
     await click('Revoke', 'tbody');
     await see('This cannot be undone');
+    await onScreen('.panel.warning');
     await state('revoke');
     await page.select('#reason', 'ISSUED_IN_ERROR');
     await page.type('#comment', 'Synthetic comment');
     await click('Revoke', 'form');
     await see('Credential revoked.');
+    await onScreen('.notice');
     await state('revoked');
     await go('/history', 'CONSENT_GRANTED');
     await state('history');
@@ -277,20 +301,9 @@ const FLOWS = [
     await click('Filter');
     await state('history');
   }],
-  ['verifier', 'VERIFIER', async ({ page, go, see, click, state }) => {
+  ['verifier', 'VERIFIER', async ({ page, go, see, click, state, onScreen }) => {
     await go('/', 'Welcome,');
     await state('dashboard');
-    const onScreen = async (selector) => {
-      try {
-        await page.waitForFunction((s) => {
-          const box = document.querySelector(s).getBoundingClientRect();
-          // Something taller than the screen only has to start in its upper half.
-          return box.top >= 0 && (box.bottom <= innerHeight + 1 || (box.height > innerHeight && box.top < innerHeight / 2));
-        }, { timeout: 3000 }, selector);
-      } catch {
-        throw new Error(selector + ' is not on screen without scrolling');
-      }
-    };
     await go('/received', 'Application for a junior');
     await state('received');
     await click('Open', 'tbody');

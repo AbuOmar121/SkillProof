@@ -129,6 +129,12 @@ button.secondary { background: var(--color-surface); border-color: var(--color-t
 button.secondary:hover { background: var(--color-surface-tint); }
 button.danger { background: var(--revoked-fg); color: var(--white); }
 button.danger:hover { background: var(--color-danger-bg-hover); }
+button.secondary.risk { border-color: var(--revoked-fg); color: var(--revoked-fg); }
+button.secondary.risk:hover { background: var(--revoked-bg); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0; }
+@media (max-width: 30rem) {
+  .actions > button { flex: 1 1 100%; }
+}
 button.link {
   min-width: var(--control-height);
   padding: 0;
@@ -176,9 +182,6 @@ table { width: 100%; margin: var(--space-3) 0; border-collapse: collapse; backgr
 th, td { padding: var(--space-2); border-bottom: 1px solid var(--color-divider); text-align: left; vertical-align: top; }
 th { background: var(--color-surface-tint); font-size: var(--text-label); font-weight: 600; }
 
-/* Keeps a 44 px text button level with the text of its row. */
-td button.link { margin-block: -0.625rem; }
-
 /* A data table becomes one card per row when the space it has, not the window, is narrow. */
 .table-wrap { position: relative; container-type: inline-size; margin: var(--space-3) 0; }
 .table-wrap table { margin: 0; }
@@ -214,7 +217,6 @@ td button.link { margin-block: -0.625rem; }
   }
   table.data td:empty { display: none; }
   table.data td a { display: inline-flex; align-items: center; min-height: var(--control-height); }
-  table.data td button.link { margin-block: 0; }
 }
 
 /* Portfolio cards: title first, then status; the title link covers the whole card. */
@@ -254,6 +256,16 @@ td button.link { margin-block: -0.625rem; }
 .badge.unverified, .badge.withdrawn { color: var(--unverified-fg); background: var(--unverified-bg); }
 .badge.result { font-size: 1.5rem; padding: var(--space-2) var(--space-5); }
 
+/* Competency catalogue and evidence */
+.catalogue { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.catalogue .panel { margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.chips li { padding: 0 var(--space-2); background: var(--color-surface-tint); border-radius: var(--radius-pill); font-size: var(--text-small); }
+.items { margin: var(--space-3) 0; padding: 0; list-style: none; }
+.items li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-2); padding: var(--space-3); background: var(--color-surface-tint); border-radius: var(--radius-s); overflow-wrap: anywhere; }
+.items strong, .items small { display: block; }
+.items small { font-size: var(--text-small); color: var(--color-text-secondary); }
+
 /* Verification */
 .verify { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
 .opened { margin: 0; scroll-margin: var(--space-3); }
@@ -292,6 +304,7 @@ label.check.option:has(input:checked) { background: var(--color-surface-tint); b
 .json { padding: var(--space-3); overflow-x: auto; background: var(--color-surface-tint); border-radius: var(--radius-s); font-family: var(--font-mono); font-size: var(--text-small); }
 
 @media (min-width: 80rem) {
+  .catalogue { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
   .grants { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

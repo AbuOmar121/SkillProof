@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import Alert from './components/Alert';
 import DataTable from './components/DataTable';
 import DetailList from './components/DetailList';
 import EmptyState from './components/EmptyState';
 import Field from './Field';
 import { useLoad } from './useApi';
+import { useReveal } from './useReveal';
 import { Status } from './ui';
 
 const RESULT = {
@@ -13,15 +14,6 @@ const RESULT = {
   REVOKED: '✖ REVOKED',
   UNVERIFIED: '? UNVERIFIED',
 };
-
-/** Scrolls to the referenced element when value changes, so that it is not left below the screen. */
-function useReveal(value) {
-  const ref = useRef(null);
-  useEffect(() => {
-    if (value) ref.current?.scrollIntoView({ block: 'nearest' });
-  }, [value]);
-  return ref;
-}
 
 function Result({ response }) {
   const reveal = useReveal(response);

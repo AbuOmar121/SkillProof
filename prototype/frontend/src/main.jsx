@@ -33,7 +33,7 @@ function Workspace({ session, onExpired }) {
   return (
     <AppShell session={session} onSignOut={onExpired} links={[['/', 'Dashboard'], ...(MENUS[session.role] || [])]}>
       <Routes>
-        <Route path="/" element={<Dashboard session={session} onExpired={onExpired} />} />
+        <Route path="/" element={<Dashboard session={session} onExpired={onExpired} links={MENUS[session.role] || []} />} />
         {staff && <Route path="/competencies" element={<Competencies call={call} />} />}
         {staff && <Route path="/issue" element={<Issue call={call} />} />}
         {staff && <Route path="/credentials" element={<Credentials call={call} />} />}

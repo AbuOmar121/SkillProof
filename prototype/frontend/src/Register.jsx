@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import Alert from './components/Alert';
+import AuthCard from './components/AuthCard';
 import { api } from './api';
 import Field from './Field';
 
@@ -19,17 +21,17 @@ export default function Register() {
   }
 
   return (
-    <main className="card">
-      <h1>Register as verifier</h1>
+    <AuthCard title="Register as verifier">
       <form onSubmit={submit}>
         <Field label="Full name" name="fullName" required maxLength={120} error={errors.fullName} />
         <Field label="Organisation" name="organisationName" required maxLength={160} error={errors.organisationName} />
         <Field label="E-mail" name="email" type="email" required error={errors.email} />
-        <Field label="Password (8+ characters, letters and digits)" name="password" type="password"
+        <Field label="Password" hint="8+ characters, letters and digits." name="password" type="password"
           autoComplete="new-password" required error={errors.password} />
-        {errors.form && <p className="error" role="alert">{errors.form}</p>}
-        <button type="submit">Create account</button> <Link to="/sign-in">Cancel</Link>
+        <Alert>{errors.form}</Alert>
+        <button type="submit">Create account</button>
+        <p className="alternative"><Link to="/sign-in">Cancel</Link></p>
       </form>
-    </main>
+    </AuthCard>
   );
 }

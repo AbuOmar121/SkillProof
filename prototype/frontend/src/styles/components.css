@@ -46,7 +46,6 @@ button.menu-button:hover, button.drawer-close:hover { background: var(--color-na
   padding: var(--space-4) max(var(--space-4), env(safe-area-inset-right)) max(var(--space-6), env(safe-area-inset-bottom)) max(var(--space-4), env(safe-area-inset-left));
 }
 .shell main:focus { outline: none; }
-main { overflow-x: auto; }
 
 /* Narrow screens: the sidebar is a drawer. */
 .sidebar {
@@ -173,8 +172,18 @@ label.check {
   cursor: pointer;
 }
 label.check input { flex: none; width: 1.25rem; height: 1.25rem; min-height: 0; accent-color: var(--black); }
-.filters { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; }
+.filters { display: flex; flex-wrap: wrap; column-gap: var(--space-3); align-items: flex-end; }
+.filters.panel { padding-bottom: 0; }
+.filters .field { flex: 1 1 8rem; }
+/* The action names are long: give them their own row until there is room beside the dates. */
+.filters .field:first-child { flex-basis: 100%; }
+@media (min-width: 64rem) {
+  .filters .field:first-child { flex: 2 1 15rem; }
+}
 .filters button { margin-bottom: var(--space-4); }
+@media (max-width: 30rem) {
+  .filters button { flex: 1 1 100%; }
+}
 summary { padding: var(--space-3) 0; font-weight: 600; cursor: pointer; }
 
 /* Tables */
@@ -255,6 +264,32 @@ th { background: var(--color-surface-tint); font-size: var(--text-label); font-w
 .badge.revoked { color: var(--revoked-fg); background: var(--revoked-bg); }
 .badge.unverified, .badge.withdrawn { color: var(--unverified-fg); background: var(--unverified-bg); }
 .badge.result { font-size: 1.5rem; padding: var(--space-2) var(--space-5); }
+
+/* Signed-out screens */
+.mark { display: block; margin: var(--space-3) auto 0; }
+.card h1 { margin-bottom: var(--space-1); text-align: center; }
+.lead { margin: 0 0 var(--space-5); text-align: center; color: var(--color-text-secondary); font-size: var(--text-small); }
+.card button[type='submit'] { width: 100%; }
+.alternative { margin-bottom: 0; text-align: center; }
+.alternative a, .success a { display: inline-flex; align-items: center; min-height: var(--control-height); }
+.field .hint { margin: var(--space-1) 0 0; }
+
+/* Dashboard */
+.shortcuts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--space-3); margin: var(--space-5) 0; padding: 0; list-style: none; }
+.shortcuts a { display: block; height: 100%; padding: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-divider); border-left: 4px solid var(--olive); border-radius: var(--radius-m); box-shadow: var(--shadow-1); text-decoration: none; transition: background-color 150ms; }
+.shortcuts a:hover { background: var(--color-surface-tint); }
+.shortcuts strong { display: block; font-size: var(--text-title); }
+.shortcuts span { display: block; margin-top: var(--space-1); color: var(--color-text-secondary); font-size: var(--text-small); }
+
+/* Audit history: the header stays in view; in card form each event is a compact block. */
+table.events th { position: sticky; top: 0; }
+.target { font-family: var(--font-mono); font-size: var(--text-small); overflow-wrap: anywhere; }
+@container (max-width: 40rem) {
+  table.events tr { display: flex; flex-direction: column; margin-bottom: var(--space-2); }
+  table.events td { display: block; padding: 0; font-size: var(--text-small); }
+  table.events td::before { content: none; }
+  table.events td:nth-child(3) { order: -1; font-size: var(--text-body); font-weight: 600; }
+}
 
 /* Competency catalogue and evidence */
 .catalogue { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }

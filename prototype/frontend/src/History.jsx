@@ -25,7 +25,7 @@ export default function History({ call }) {
   return (
     <>
       <h1>Audit history</h1>
-      <form className="filters" onSubmit={filter}>
+      <form className="filters panel" onSubmit={filter}>
         <SelectField label="Action" name="action">
           <option value="">All</option>
           {ACTIONS.map((a) => <option key={a}>{a}</option>)}
@@ -37,11 +37,11 @@ export default function History({ call }) {
       <Status data={data} error={error} />
       {data?.length === 0 && <EmptyState>No events.</EmptyState>}
       {data?.length > 0 && (
-        <DataTable rows={data} rowKey={(e) => e.id} columns={[
+        <DataTable variant="events" rows={data} rowKey={(e) => e.id} columns={[
           { title: 'Time', cell: (e) => new Date(e.time).toLocaleString() },
           { title: 'Actor', cell: (e) => e.actor },
           { title: 'Action', cell: (e) => e.action },
-          { title: 'Target', cell: (e) => e.target },
+          { title: 'Target', cell: (e) => <span className="target">{e.target}</span> },
         ]} />
       )}
       {data?.length === 200 && <p>Showing the newest 200 events. Use the filters to narrow the list.</p>}

@@ -382,6 +382,8 @@ const menuFlow = (routes) => async ({ page, go, state }) => {
   // Without the slide animation, so that taps do not land on a moving drawer.
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await go('/', 'Welcome,');
+  const shortcuts = await page.$$eval('.shortcuts a', (links) => links.map((a) => a.getAttribute('href')));
+  if (shortcuts.join() !== routes.slice(1).join()) throw new Error('Dashboard shortcuts lead to ' + shortcuts.join());
   const listed = await page.$$eval('nav a', (links) => links.map((a) => a.getAttribute('href')));
   if (listed.join() !== routes.join()) throw new Error('Phone menu lists ' + listed.join());
   await open();

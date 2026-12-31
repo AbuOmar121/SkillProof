@@ -8,7 +8,7 @@
 > - **Project brief (source of truth for the idea):** [SkillProof_Agent_Ready_Project_Brief.md](SkillProof_Agent_Ready_Project_Brief.md)
 > - **Document template (source of truth for structure):** [Systems_Analysis_and_Design_Documentation_Template.md](Systems_Analysis_and_Design_Documentation_Template.md)
 > - **Working rules (commits, task workflow):** [CLAUDE.md](CLAUDE.md)
-> - **Final deliverable:** `finalSkillProof.merged.docx` — built on the team's Word template. Chapters 1–3 were transferred on 26 December 2026 and Chapters 4–7 on 31 December 2026; the untouched template is kept as `finalSkillProof.template-backup.docx`. `SkillProof.docx` is the earlier draft.
+> - **Final deliverable:** `SkillProof.docx` — the only Word file, built on the team's Word template, with Chapters 1–8 and the front matter. Earlier drafts were removed on 31 December 2026 and remain in the git history.
 
 ---
 
@@ -46,7 +46,7 @@ Verification statuses: `VALID`, `EXPIRED`, `REVOKED`, `UNVERIFIED`.
 ├── README.md                      ← short orientation
 ├── SkillProof_Agent_Ready_Project_Brief.md          ← idea / requirements source
 ├── Systems_Analysis_and_Design_Documentation_Template.md ← structure source
-├── SkillProof.docx                ← final Word document (filled manually by the team)
+├── SkillProof.docx                ← the only Word file (final report)
 ├── implementation-plans/          ← HOW each phase/task is done (written BEFORE the work)
 │   ├── TEMPLATE.md
 │   ├── phase-1-project-initiation.md
@@ -56,7 +56,7 @@ Verification statuses: `VALID`, `EXPIRED`, `REVOKED`, `UNVERIFIED`.
 │   ├── phase-5-system-design.md
 │   ├── phase-6-implementation.md
 │   ├── phase-6-manual.md
-│   └── phase-7-front-matter-and-finalization.md
+│   └── phase-7-front-matter.md
 └── tasks-done/                    ← WHAT was produced (one .md per task = docx-ready content)
     ├── phase-1-project-initiation/
     ├── phase-2-project-management/
@@ -87,10 +87,10 @@ executive summary, glossary, references and lists of figures/tables depend on ev
 | 6 | Implementation & User Manual (bonus) | 6.0, 7.0 | 5 | `tasks-done/phase-6-implementation-and-manual/` | ✅ Drafted, in Word |
 | 7 | Front Matter & Finalization | Cover, History, AI, Exec Summary, Glossary, TOC, 8.0, Checklist | 5 | `tasks-done/phase-7-front-matter-and-finalization/` | ✅ Drafted, in Word; team items open (T7.5) |
 
-**Current scope:** all seven phases are drafted and in `finalSkillProof.merged.docx`. The open items before submission are listed in [T7.5](tasks-done/phase-7-front-matter-and-finalization/T7.5-final-checklist.md) and §8.
+**Current scope:** all seven phases are drafted and in `SkillProof.docx`. The open items before submission are listed in [T7.5](tasks-done/phase-7-front-matter-and-finalization/T7.5-final-checklist.md) and §8.
 
 **"Drafted"** = content written in Markdown and committed. It still needs the team's
-review, real names/IDs, rendered diagrams, and transfer into `SkillProof.docx`.
+review, real names/IDs, rendered diagrams, and a check of `SkillProof.docx`.
 
 ### Phase dependency chain
 
@@ -254,7 +254,7 @@ If time runs short: **drop the prototype first** (it is a bonus), never the anal
 5. Update the status column in §3 / §4 and, if decisions changed, §5.
 6. Commit using the rules in CLAUDE.md.
 
-### Transfer to Word (`finalSkillProof.docx`)
+### Transfer to Word (`SkillProof.docx`)
 
 - Template styles: `chapter begin` (CH. n), `sub point` (n.n), `Sub for Sub` (n.n.n), `Captions` for figure/table captions. Heading numbers are automatic.
 - Every table in the Word file has a caption, including those without one in the task files, so its table numbers differ from the numbers in `tasks-done/`.
@@ -272,15 +272,15 @@ If time runs short: **drop the prototype first** (it is a bonus), never the anal
 
 | # | Item | Owner | Blocking? |
 |---|---|---|---|
-| G-1 | Cover page: confirm the faculty (King Abdullah II School of Information Technology, taken from the Word template) and the five student names/IDs copied from `SkillProof.docx` (`221242` has only six digits). Figure 2-1 (org chart) still shows `[Supervisor name]` and `[Member 1–4]`. | Team | Yes (submission) |
+| G-1 | Cover page: confirm the faculty (King Abdullah II School of Information Technology, taken from the Word template) and the five student names/IDs copied from the team's earlier draft (`221242` has only six digits). Figure 2-1 (org chart) still shows `[Supervisor name]` and `[Member 1–4]`. | Team | Yes (submission) |
 | G-2 | Confirm assumptions A-01…A-19 | Team + supervisor | Yes (content accuracy) |
-| G-3 | Resolved 31 December 2026: Chapters 4–7 with their diagrams and screenshots, the updated Figure 3-1 and the Chapter 3 amendments are in `finalSkillProof.merged.docx`. In Word, press Ctrl+A then F9 to refresh page numbers (they were computed with LibreOffice). Some wide diagrams (for example Figures 5-4, 5-7 and 5-11) have small text; landscape pages may be needed. | Team | Yes (check in Word) |
+| G-3 | Resolved 31 December 2026: Chapters 4–7 with their diagrams and screenshots, the updated Figure 3-1 and the Chapter 3 amendments are in `SkillProof.docx`. In Word, press Ctrl+A then F9 to refresh page numbers (they were computed with LibreOffice). Some wide diagrams (for example Figures 5-4, 5-7 and 5-11) have small text; landscape pages may be needed. | Team | Yes (check in Word) |
 | G-4 | Requirement-gathering methods: only document analysis + prototyping are claimed. Do **not** claim interviews/questionnaires unless they actually happen (template §3.2 rule). | Team | Yes (honesty) |
 | G-5 | The prototype is built and T6.1–T6.4 describe it with screenshots. Still open: a manual walk-through of the user manual, and each member reading and running the code before the discussion. | Team | No (bonus) |
 | G-6 | NPV in brief (≈11,915) differs slightly from recomputation (11,948). Decide which figure and method to present. | Team | No |
 | G-7 | AI Use Declaration must list the AI tools actually used. 31 December 2026: the declaration is in the Word file with highlighted placeholders that the team must complete. | Team | Yes (integrity) |
-| G-8 | The Fursa cover, abstract, acknowledgments and author property are replaced with SkillProof content in `finalSkillProof.merged.docx` (26 December 2026). The older `finalSkillProof.docx` is kept by team decision, still contains the Fursa pages and must not be submitted. The last paragraph of the abstract now covers Chapters 4–7. | Team | Yes (submission) |
-| G-9 | Team size conflict: the task files (T1.3, T1.4, T1.6, T2.1, T2.2, T2.5) state **four** members and ≈ 720 person-hours; the new cover and the cover of `SkillProof.docx` list **five** students. | Team | Yes (content accuracy) |
+| G-8 | Resolved 31 December 2026 (team): the repository keeps one Word file, `SkillProof.docx`. The drafts that still contained the Fursa template pages were removed (they remain in the git history). | Team | No |
+| G-9 | Team size conflict: the task files (T1.3, T1.4, T1.6, T2.1, T2.2, T2.5) state **four** members and ≈ 720 person-hours; the cover of `SkillProof.docx` lists **five** students. | Team | Yes (content accuracy) |
 | G-10 | T3.2 and T3.8 state that GUI mockups (Section 5.4) were walked through with the team and supervisor, but Phase 5 has not started. Confirm it happened or reword. (Phase 5 has since been drafted.) Section 3.9 also states that the team read every UC and FR aloud against the brief; confirm or reword. | Team | Yes (honesty) |
 | G-11 | Resolved 31 December 2026 (team): stored lifecycle state and verification result are separate; see T4.2. | Team | No |
 | G-12 | Resolved 31 December 2026 (team): FR-30, UC-09 and A-12 amended, also in the Word file; supervisor confirmation of A-12 still pending. | Team | No |

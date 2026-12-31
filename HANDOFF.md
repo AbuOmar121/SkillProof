@@ -82,11 +82,11 @@ executive summary, glossary, references and lists of figures/tables depend on ev
 | 2 | Project Management Plan | 2.0 (2.1 – 2.10) | 8 | `tasks-done/phase-2-project-management/` | ✅ Drafted, in Word |
 | 3 | Software Requirements Specification | 3.0 (3.1 – 3.9) | 8 | `tasks-done/phase-3-srs/` | ✅ Drafted, in Word |
 | 4 | System Analysis | 4.0 (4.1 – 4.2) | 6 | `tasks-done/phase-4-system-analysis/` | ✅ Drafted, not yet in Word |
-| 5 | System Design | 5.0 (5.1 – 5.4) | 7 | `tasks-done/phase-5-system-design/` | ⏳ Not started |
+| 5 | System Design | 5.0 (5.1 – 5.4) | 7 | `tasks-done/phase-5-system-design/` | ✅ Drafted, not yet in Word |
 | 6 | Implementation & User Manual (bonus) | 6.0, 7.0 | 5 | `tasks-done/phase-6-implementation-and-manual/` | ⏳ Not started |
 | 7 | Front Matter & Finalization | Cover, History, AI, Exec Summary, Glossary, TOC, 8.0, Checklist | 5 | `tasks-done/phase-7-front-matter-and-finalization/` | ⏳ Not started |
 
-**Current scope:** Phases 1–4 (chapters 1.0–4.0) are drafted. Phases 5–7 are planned in the task index below; their files do not exist yet.
+**Current scope:** Phases 1–5 (chapters 1.0–5.0) are drafted. Phases 6–7 are planned in the task index below; their files do not exist yet.
 
 **"Drafted"** = content written in Markdown and committed. It still needs the team's
 review, real names/IDs, rendered diagrams, and transfer into `SkillProof.docx`.
@@ -271,7 +271,7 @@ If time runs short: **drop the prototype first** (it is a bonus), never the anal
 |---|---|---|---|
 | G-1 | Cover page: confirm the faculty (King Abdullah II School of Information Technology, taken from the Word template) and the five student names/IDs copied from `SkillProof.docx` (`221242` has only six digits). Figure 2-1 (org chart) still shows `[Supervisor name]` and `[Member 1–4]`. | Team | Yes (submission) |
 | G-2 | Confirm assumptions A-01…A-19 | Team + supervisor | Yes (content accuracy) |
-| G-3 | Phase 1–3 diagrams are in `finalSkillProof.merged.docx`. Phase 4 images are in `diagrams/phase-4/`, the updated Figure 3-1 in `diagrams/figure-3-1-context.png`; none are in Word yet. Phase 5 diagrams still to be produced. | Team | Yes |
+| G-3 | Phase 1–3 diagrams are in `finalSkillProof.merged.docx`. Images for Chapters 4 and 5 are in `diagrams/phase-4/` and `diagrams/phase-5/`, the updated Figure 3-1 in `diagrams/figure-3-1-context.png`; none are in Word yet. | Team | Yes |
 | G-4 | Requirement-gathering methods: only document analysis + prototyping are claimed. Do **not** claim interviews/questionnaires unless they actually happen (template §3.2 rule). | Team | Yes (honesty) |
 | G-5 | Phase 6 describes the *planned* prototype. If it is built, replace planned wording with what was actually built + screenshots; if not built, mark 6.0 and 7.0 "Not submitted" with justification. | Team | No (bonus) |
 | G-6 | NPV in brief (≈11,915) differs slightly from recomputation (11,948). Decide which figure and method to present. | Team | No |

@@ -54,7 +54,8 @@ Verification statuses: `VALID`, `EXPIRED`, `REVOKED`, `UNVERIFIED`.
 │   ├── phase-3-srs.md
 │   ├── phase-4-system-analysis.md
 │   ├── phase-5-system-design.md
-│   ├── phase-6-implementation-and-manual.md
+│   ├── phase-6-implementation.md
+│   ├── phase-6-manual.md
 │   └── phase-7-front-matter-and-finalization.md
 └── tasks-done/                    ← WHAT was produced (one .md per task = docx-ready content)
     ├── phase-1-project-initiation/

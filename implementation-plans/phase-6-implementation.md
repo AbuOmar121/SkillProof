@@ -1,0 +1,84 @@
+# Phase 6 — Implementation: Implementation Plan
+
+**Template chapter:** 6.0 (6.1 – 6.5) · **Code:** `prototype/` · **Report files:** `tasks-done/phase-6-implementation-and-manual/`
+**Phase goal:** A working prototype built from the Phase 5 design, and a truthful description of it.
+**Exit criteria:** every High-priority FR works and is tested; the brief §18 path runs end to end from a clean start; Chapter 6 describes only what was built.
+
+The user manual (Chapter 7) has its own plan, [phase-6-manual.md](phase-6-manual.md), and starts after this one is finished.
+
+## Scope
+
+| Stage | Content | Rule |
+|---|---|---|
+| Core | The 32 High-priority FRs (FR-01–04, 07, 08, 11–16, 18, 19, 21–27, 29–34, 36, 37, 40, 41, 44). This covers the brief §18 path | Must be done |
+| Extra | Medium and Low FRs: lockout, sign-out, competency versions and archive, expiry job, issuer approval, accounts, history scopes, integrity check, JSON view, counters, filters, replacement, notifications | Added after the core passes its tests, in that order |
+| Out | Real integrations, file upload, e-mail, cloud hosting, compliance claims | Not built |
+
+Anything not finished is listed in 7.4 as a limitation.
+
+## Environment
+
+| Item | Plan |
+|---|---|
+| Backend | Spring Boot 3.x, Maven wrapper (Maven is not installed). JDK 25 is installed; compile for Java 21 (A-19) |
+| Frontend | React 18, Vite, React Router; Node 22 is installed |
+| Database | MySQL 8 in a container; Flyway migration taken from the T5.6 DDL, with the restricted application account |
+| Tests | JUnit and Spring Boot tests against a real MySQL container |
+| Run | Docker Compose: `db`, `api`, `web` (A-16) |
+| Data | Synthetic seed only (`example.test`); passwords and JWT secret from environment variables, never committed |
+
+## Build increments
+
+Each increment is one `feat/<slug>` branch and includes at least one test for the authorisation rule it touches (CLAUDE.md §8).
+
+| # | Increment | Content | Done when |
+|---|---|---|---|
+| B1 | `feat/skeleton` | Project layout, Compose, Flyway schema, grants, seed | Stack starts from a clean checkout |
+| B2 | `feat/auth` | Sign-in, verifier registration, JWT, roles, audit recorder with hash chain | Wrong role gets 403; denial is audited |
+| B3 | `feat/issuance` | Competency, evidence, issuance, portfolio | Another organisation and another learner are refused |
+| B4 | `feat/consent-verify` | Share grants, withdrawal, verification | All rows of Tables 4-6 and 4-7 are tested |
+| B5 | `feat/revoke-history` | Revocation, audit history | Later check returns `REVOKED`; audit update is refused |
+| B6 | `feat/extras` | Extra stage, in the order above | Each added FR passes its acceptance criterion |
+| B7 | `feat/package` | Clean-start run, end-to-end script, screenshots | Brief §18 path passes on a fresh database |
+
+B1 to B5 give a demonstrable system. If time runs short, stop after B5.
+
+## Schedule
+
+| Date | Work |
+|---|---|
+| 31 December 2026 | B1, B2, B3 |
+| 1 January 2027 | B4, B5, B7 for the core |
+| 2 January 2027 | B6, then T6.1 – T6.4, then the manual |
+| 3 January 2027 | Word file and Phase 7 |
+
+## Report tasks
+
+| Task | Template § | Output file | Content | Estimate |
+|---|---|---|---|---|
+| T6.1 | 6.1, 6.2 | `T6.1-development-environment-and-architecture.md` | Actual tools and versions, modules, differences from Chapter 5 | 2 h |
+| T6.2 | 6.3 | `T6.2-frontend-implementation.md` | Pages, routing, validation, API calls, screenshots | 2 h |
+| T6.3 | 6.4 | `T6.3-backend-implementation.md` | Services, endpoints, authorisation, audit, API examples | 2 h |
+| T6.4 | 6.5 | `T6.4-database-implementation.md` | Migrations, constraints, seed data, access mechanism | 1 h |
+
+## Acceptance checklist
+- [ ] Every core FR has a passing test or a recorded manual check.
+- [ ] Authorisation is enforced in the backend for every protected endpoint.
+- [ ] Every state change writes its audit event in the same transaction.
+- [ ] Statuses are exactly `VALID`, `EXPIRED`, `REVOKED`, `UNVERIFIED`.
+- [ ] No secret or real personal data is committed.
+- [ ] Differences from the design are listed in T6.1 and the Chapter 5 files corrected where needed.
+
+## Consistency checks
+- Tables equal T5.6; endpoints equal Table 5-9; screens follow T5.7; names follow T5.2.
+
+## Risks / open points
+
+| Risk | Handling |
+|---|---|
+| Four days remain and the report is not yet in Word | The report has priority over the Extra stage |
+| The team must be able to explain the code | Team reads and runs it before submission; AI use is declared (G-7) |
+| Assumptions A-01 … A-19 unconfirmed (G-2) | Built as documented |
+
+## Result
+- Status: Not started

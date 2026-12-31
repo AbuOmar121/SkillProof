@@ -81,12 +81,12 @@ executive summary, glossary, references and lists of figures/tables depend on ev
 | 1 | Project Initiation | 1.0 (1.1 – 1.7) | 7 | `tasks-done/phase-1-project-initiation/` | ✅ Drafted, in Word |
 | 2 | Project Management Plan | 2.0 (2.1 – 2.10) | 8 | `tasks-done/phase-2-project-management/` | ✅ Drafted, in Word |
 | 3 | Software Requirements Specification | 3.0 (3.1 – 3.9) | 8 | `tasks-done/phase-3-srs/` | ✅ Drafted, in Word |
-| 4 | System Analysis | 4.0 (4.1 – 4.2) | 6 | `tasks-done/phase-4-system-analysis/` | ⏳ Not started |
+| 4 | System Analysis | 4.0 (4.1 – 4.2) | 6 | `tasks-done/phase-4-system-analysis/` | ✅ Drafted, not yet in Word |
 | 5 | System Design | 5.0 (5.1 – 5.4) | 7 | `tasks-done/phase-5-system-design/` | ⏳ Not started |
 | 6 | Implementation & User Manual (bonus) | 6.0, 7.0 | 5 | `tasks-done/phase-6-implementation-and-manual/` | ⏳ Not started |
 | 7 | Front Matter & Finalization | Cover, History, AI, Exec Summary, Glossary, TOC, 8.0, Checklist | 5 | `tasks-done/phase-7-front-matter-and-finalization/` | ⏳ Not started |
 
-**Current scope:** Phases 1–3 (chapters 1.0–3.0) are drafted. Phases 4–7 are planned in the task index below; their files do not exist yet.
+**Current scope:** Phases 1–4 (chapters 1.0–4.0) are drafted. Phases 5–7 are planned in the task index below; their files do not exist yet.
 
 **"Drafted"** = content written in Markdown and committed. It still needs the team's
 review, real names/IDs, rendered diagrams, and transfer into `SkillProof.docx`.
@@ -209,7 +209,7 @@ repo for its ID and update every file that cites it.
 | A-09 | Consent withdrawal? | Withdrawal is **immediate**: any later access with that grant returns *access denied*. Past verification records are retained (history is not erased). | To confirm |
 | A-10 | Expiry? | `EXPIRED` is computed **at verification time** from `validUntil`. A daily scheduled job also marks expired credentials and writes an `CREDENTIAL_EXPIRED` audit event. | To confirm |
 | A-11 | Revocation? | Only **Issuer Staff of the issuing organisation** can revoke. A reason from a fixed list is mandatory. Revocation is **not reversible**; a correction is a new credential that references the old one (`replaces`). | To confirm |
-| A-12 | Which cases are `UNVERIFIED`? | Unknown or malformed credential ID; integrity-hash mismatch; issuer organisation suspended/not approved; record inconsistency. *No consent* is **not** a status — it is an access-denied (HTTP 403) response. | To confirm |
+| A-12 | Which cases are `UNVERIFIED`? | Unknown or malformed credential ID; integrity-hash mismatch; issuer organisation suspended/not approved; record inconsistency. An identifier not included in an otherwise active grant also returns `UNVERIFIED` (team decision, 31 December 2026). *No consent* (no usable grant) is **not** a status — it is an access-denied (HTTP 403) response. | To confirm |
 | A-13 | Audit events? | `USER_LOGIN`, `USER_REGISTERED`, `USER_CREATED`, `USER_DISABLED`, `COMPETENCY_CREATED/UPDATED/ARCHIVED`, `CREDENTIAL_ISSUED/EXPIRED/REVOKED`, `CONSENT_GRANTED/WITHDRAWN/EXPIRED`, `SHARE_ACCESSED`, `VERIFICATION_PERFORMED`, `ACCESS_DENIED`, `ISSUER_APPROVED/SUSPENDED/REINSTATED`. Append-only, hash-chained. | To confirm |
 | A-14 | Notifications? | **In-app notifications only** (no email/SMS) — *Should* priority, not in MVP core. | To confirm |
 | A-15 | Reporting? | Simple **dashboard counters** only (e.g. credentials issued, active shares, verifications by status). No exports. | To confirm |
@@ -271,7 +271,7 @@ If time runs short: **drop the prototype first** (it is a bonus), never the anal
 |---|---|---|---|
 | G-1 | Cover page: confirm the faculty (King Abdullah II School of Information Technology, taken from the Word template) and the five student names/IDs copied from `SkillProof.docx` (`221242` has only six digits). Figure 2-1 (org chart) still shows `[Supervisor name]` and `[Member 1–4]`. | Team | Yes (submission) |
 | G-2 | Confirm assumptions A-01…A-19 | Team + supervisor | Yes (content accuracy) |
-| G-3 | Phase 1–3 diagrams are in `finalSkillProof.docx`. Phase 4–5 diagrams still to be produced. | Team | Yes |
+| G-3 | Phase 1–3 diagrams are in `finalSkillProof.merged.docx`. Phase 4 images are in `diagrams/phase-4/`, the updated Figure 3-1 in `diagrams/figure-3-1-context.png`; none are in Word yet. Phase 5 diagrams still to be produced. | Team | Yes |
 | G-4 | Requirement-gathering methods: only document analysis + prototyping are claimed. Do **not** claim interviews/questionnaires unless they actually happen (template §3.2 rule). | Team | Yes (honesty) |
 | G-5 | Phase 6 describes the *planned* prototype. If it is built, replace planned wording with what was actually built + screenshots; if not built, mark 6.0 and 7.0 "Not submitted" with justification. | Team | No (bonus) |
 | G-6 | NPV in brief (≈11,915) differs slightly from recomputation (11,948). Decide which figure and method to present. | Team | No |
@@ -279,3 +279,6 @@ If time runs short: **drop the prototype first** (it is a bonus), never the anal
 | G-8 | The Fursa cover, abstract, acknowledgments and author property are replaced with SkillProof content in `finalSkillProof.merged.docx` (26 December 2026). The older `finalSkillProof.docx` is kept by team decision, still contains the Fursa pages and must not be submitted. When Chapters 4–7 are added, extend the last paragraph of the abstract. | Team | Yes (submission) |
 | G-9 | Team size conflict: the task files (T1.3, T1.4, T1.6, T2.1, T2.2, T2.5) state **four** members and ≈ 720 person-hours; the new cover and the cover of `SkillProof.docx` list **five** students. | Team | Yes (content accuracy) |
 | G-10 | T3.2 and T3.8 state that GUI mockups (Section 5.4) were walked through with the team and supervisor, but Phase 5 has not started. Confirm it happened or reword. | Team | Yes (honesty) |
+| G-11 | Resolved 31 December 2026 (team): stored lifecycle state and verification result are separate; see T4.2. | Team | No |
+| G-12 | Resolved 31 December 2026 (team): FR-30, UC-09 and A-12 amended; supervisor confirmation of A-12 still pending. The Word file still has the old wording. | Team | Yes (Word file) |
+| G-13 | Resolved 31 December 2026 (team) in T3.1, with a fifth flow (received shares, FR-29). Figure 3-1 and the Word file still to be updated. | Team | Yes (Word file) |

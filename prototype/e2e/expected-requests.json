@@ -1,0 +1,192 @@
+{
+  "signed-out": [
+    {
+      "method": "POST",
+      "path": "/auth/sign-in",
+      "body": {
+        "email": "learner01@example.test",
+        "password": "not-a-password1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register-verifier",
+      "body": {
+        "fullName": "Verifier Test 03",
+        "organisationName": "Example Employer 03",
+        "email": "verifier03@example.test",
+        "password": "not-a-password1"
+      }
+    }
+  ],
+  "issuer": [
+    {
+      "method": "POST",
+      "path": "/competencies",
+      "body": {
+        "title": "Version Control",
+        "description": "Uses git in a team.",
+        "category": "",
+        "evidenceCriteria": "A repository",
+        "levels": [
+          "Foundation",
+          "Intermediate",
+          "Advanced"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/credentials/preview",
+      "body": {
+        "learnerId": "u1",
+        "competencyId": "c1",
+        "levelId": "l2",
+        "validFrom": "2026-12-31",
+        "validUntil": null,
+        "evidence": [
+          {
+            "type": "Project",
+            "title": "Team repository",
+            "description": "Synthetic evidence",
+            "date": "2026-12-20",
+            "assessor": "Staff Test 01",
+            "referenceUrl": "https://example.test/repo",
+            "fileName": "evidence.txt",
+            "fileHash": "85bbe4c5a793a8fe240e6261a0fd250447512803fd1e46fa86826841fe8203e8"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/credentials/preview",
+      "body": {
+        "learnerId": "u1",
+        "competencyId": "c1",
+        "levelId": "l2",
+        "validFrom": "2026-12-31",
+        "validUntil": null,
+        "evidence": [
+          {
+            "type": "Project",
+            "title": "Team repository",
+            "description": "Synthetic evidence",
+            "date": "2026-12-20",
+            "assessor": "Staff Test 01",
+            "referenceUrl": "https://example.test/repo",
+            "fileName": "evidence.txt",
+            "fileHash": "85bbe4c5a793a8fe240e6261a0fd250447512803fd1e46fa86826841fe8203e8"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/credentials",
+      "body": {
+        "learnerId": "u1",
+        "competencyId": "c1",
+        "levelId": "l2",
+        "validFrom": "2026-12-31",
+        "validUntil": null,
+        "evidence": [
+          {
+            "type": "Project",
+            "title": "Team repository",
+            "description": "Synthetic evidence",
+            "date": "2026-12-20",
+            "assessor": "Staff Test 01",
+            "referenceUrl": "https://example.test/repo",
+            "fileName": "evidence.txt",
+            "fileHash": "85bbe4c5a793a8fe240e6261a0fd250447512803fd1e46fa86826841fe8203e8"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/credentials/0c619714-326a-4bf4-8ef2-20aa7fa964e1/revocation",
+      "body": {
+        "reason": "ISSUED_IN_ERROR",
+        "comment": "Synthetic comment"
+      }
+    }
+  ],
+  "learner": [
+    {
+      "method": "GET",
+      "path": "/verifiers?search=Verifier"
+    },
+    {
+      "method": "POST",
+      "path": "/shares/review",
+      "body": {
+        "credentialIds": [
+          "0c619714-326a-4bf4-8ef2-20aa7fa964e1"
+        ],
+        "verifierId": "v1",
+        "purpose": "Application for a junior developer post",
+        "endDate": "2027-01-30"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/shares",
+      "body": {
+        "credentialIds": [
+          "0c619714-326a-4bf4-8ef2-20aa7fa964e1"
+        ],
+        "verifierId": "v1",
+        "purpose": "Application for a junior developer post",
+        "endDate": "2027-01-30",
+        "consent": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/shares/g1/withdraw"
+    },
+    {
+      "method": "GET",
+      "path": "/history?action=CONSENT_GRANTED&from=2026-12-01&to=2026-12-31"
+    }
+  ],
+  "verifier": [
+    {
+      "method": "POST",
+      "path": "/verification/checks",
+      "body": {
+        "grantId": "g1",
+        "identifier": "0c619714-326a-4bf4-8ef2-20aa7fa964e1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/verification/checks",
+      "body": {
+        "grantId": "g1",
+        "identifier": "expired"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/verification/checks",
+      "body": {
+        "grantId": "g1",
+        "identifier": "revoked"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/verification/checks",
+      "body": {
+        "grantId": "g1",
+        "identifier": "unverified"
+      }
+    }
+  ],
+  "admin": [],
+  "empty-issuer": [],
+  "empty-learner": []
+}

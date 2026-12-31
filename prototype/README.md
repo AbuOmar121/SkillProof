@@ -26,6 +26,14 @@ It needs a freshly seeded database (see Reset).
 
 Add `SHOTS=../../diagrams/manual` to save screenshots, and `BASE_URL=...` for another address.
 
+## Layout check
+Opens every screen at five widths with mocked data, reports horizontal overflow and fails if the
+requests sent differ from `e2e/expected-requests.json`. It only needs the web server.
+
+    cd e2e && npm run layout
+
+Add `SHOTS=shots/<name>` to save screenshots (not committed) and `STRICT=1` to fail on overflow.
+
 ## Reset
     docker compose down -v    # deletes the local database and everything in it
     docker compose up --build

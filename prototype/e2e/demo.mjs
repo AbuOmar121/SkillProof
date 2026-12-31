@@ -14,9 +14,9 @@ if (shots) mkdirSync(shots, { recursive: true });
 const evidence = join(mkdtempSync(join(tmpdir(), 'skillproof-')), 'evidence.txt');
 writeFileSync(evidence, 'Synthetic evidence file\n');
 
-const browser = await puppeteer.launch();
+// Set the size at launch: resizing later can leave the first screenshot tiled.
+const browser = await puppeteer.launch({ defaultViewport: { width: 1000, height: 750 } });
 const page = await browser.newPage();
-await page.setViewport({ width: 1000, height: 750 });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('dialog', (d) => d.accept());

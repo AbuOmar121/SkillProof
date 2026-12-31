@@ -99,3 +99,6 @@ B1 to B5 give a demonstrable system. If time runs short, stop after B5.
   - G-14 resolved: *valid from* cannot be in the future.
   - Closed two gaps found in a check against the High-priority list: the JSON view (FR-19, FR-17) and attaching an evidence file name and hash in the screen (FR-13). **All 32 core FRs are now implemented.**
   - For T6.1: issuer history covers events on the organisation's competencies and credentials only; verifier checks are not shown to issuers.
+- B7 `feat/package`: done 31 December 2026, ahead of B6. From a fresh clone of the branch: images built without cache, the stack started on an empty database, 49 backend tests passed and `prototype/e2e/demo.mjs` passed (brief §18 path, plus verifier registration, `UNVERIFIED` and consent withdrawal). It saves 21 screenshots to `diagrams/manual/`.
+  - Host ports are now configurable (`WEB_PORT`, `API_PORT`); the defaults are unchanged.
+  - B6 (extras) is deferred until the report and manual are finished; anything still unbuilt goes into 7.4.

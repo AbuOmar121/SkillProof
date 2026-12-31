@@ -86,3 +86,7 @@ B1 to B5 give a demonstrable system. If time runs short, stop after B5.
 - B2 `feat/auth`: done 31 December 2026. 26 backend tests pass; sign-in for all four roles and verifier registration were checked in a headless browser.
   - Lockout after failed sign-ins (FR-06) is left to B6.
   - For T6.1, differences from Chapter 5: `AuditRecorder` has an extra `record` method that takes the actor (sign-in and registration happen before a user is signed in); audit rows are written with `JdbcTemplate`, not a JPA entity; role rules are set per URL prefix, with method-level checks to follow on the services.
+- B3 `feat/issuance`: done 31 December 2026. 33 backend tests pass; creating a competency, issuing with evidence and viewing it as the learner were checked in a headless browser.
+  - Core FRs covered: 07, 08, 11–16, 18, 19, 21. Not yet: notifications (FR-48), JSON view, competency edit and archive, filters.
+  - Table 5-9 in T5.4 updated: added `GET /api/competencies`, `/api/credentials` and `/api/portfolio/{id}`; removed `/api/issuance/levels` (levels come with the options). `selectLearnerAndCompetency` is therefore handled in the browser.
+  - For T6.1: list and detail pages read through `JdbcTemplate` queries (`CredentialViews`); the design showed only repositories.

@@ -27,12 +27,15 @@ It needs a freshly seeded database (see Reset).
 Add `SHOTS=../../diagrams/manual` to save screenshots, and `BASE_URL=...` for another address.
 
 ## Layout check
-Opens every screen at five widths with mocked data. It fails on horizontal overflow, if the
-requests sent differ from `e2e/expected-requests.json` if the phone menu misbehaves or if a verification result is left off screen. It only needs the web server.
+Opens every screen at five widths with mocked data. It fails on horizontal overflow, low text
+contrast, unnamed controls or broken headings, if the requests sent differ from
+`e2e/expected-requests.json`, if the phone menu misbehaves or if a result is left off screen.
+It only needs the web server.
 
     cd e2e && npm run layout
 
-Add `SHOTS=shots/<name>` to save screenshots (not committed).
+Add `SHOTS=shots/<name>` to save screenshots (not committed), or `BROWSER=firefox` to use the
+installed Firefox.
 
 ## Reset
     docker compose down -v    # deletes the local database and everything in it

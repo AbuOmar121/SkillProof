@@ -1,8 +1,8 @@
 // Layout and request check for the screens. Every /api call is answered here with synthetic data,
 // so no database is read or written and the screenshots can be compared between changes.
 //   [BASE_URL=http://localhost:8088] [SHOTS=shots/name] npm run layout
-// Fails on page errors, a misbehaving phone menu, horizontal overflow, or when the requests sent
-// differ from expected-requests.json.
+// Fails on page errors, a misbehaving phone menu, horizontal overflow, text contrast below 4.5:1,
+// unnamed controls, broken headings, or when the requests sent differ from expected-requests.json.
 import puppeteer from 'puppeteer';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -93,7 +93,53 @@ function answer(role, method, path, url, body, empty) {
   return { status: 404, data: { message: 'No mock for ' + path } };
 }
 
-const browser = await puppeteer.launch();
+// BROWSER=firefox uses the installed Firefox (FIREFOX_PATH if it is not /usr/bin/firefox).
+const firefox = process.env.BROWSER === 'firefox';
+const browser = await puppeteer.launch(firefox
+  ? { browser: 'firefox', executablePath: process.env.FIREFOX_PATH || '/usr/bin/firefox' }
+  : {});
+// Runs in the page. Returns what breaks WCAG 2.1 AA among the things that can be measured here.
+function audit() {
+  const problems = [];
+  const rgb = (value) => (value.match(/[\d.]+/g) || []).map(Number);
+  const light = (c) => c.slice(0, 3).map((v) => v / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const background = (node) => {
+    for (let n = node; n; n = n.parentElement) {
+      const c = rgb(getComputedStyle(n).backgroundColor);
+      if (c.length && c[3] !== 0) return c;
+    }
+    return [255, 255, 255];
+  };
+  const shown = (n) => {
+    const box = n.getBoundingClientRect();
+    return box.width > 1 && box.height > 1 && box.right > 0 && box.bottom > 0 && getComputedStyle(n).visibility !== 'hidden'
+      && !n.closest('[inert]') && !(n.closest('thead') && n.closest('thead').getBoundingClientRect().width <= 1);
+  };
+  for (const n of document.querySelectorAll('#root *, #root')) {
+    const text = [...n.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent).join('').trim();
+    // Disabled controls are exempt from the contrast rule.
+    if (!text || !shown(n) || n.closest(':disabled')) continue;
+    const style = getComputedStyle(n);
+    const [a, b] = [light(rgb(style.color)), light(background(n))].sort((x, y) => y - x);
+    const ratio = (a + 0.05) / (b + 0.05);
+    const size = parseFloat(style.fontSize);
+    const needed = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700) ? 3 : 4.5;
+    if (ratio < needed) problems.push(`contrast ${ratio.toFixed(2)} for "${text.slice(0, 30)}"`);
+  }
+  for (const n of document.querySelectorAll('input, select, button, a, summary')) {
+    const name = n.getAttribute('aria-label') || n.textContent.trim() || [...(n.labels || [])].map((l) => l.textContent).join('').trim();
+    if (!name) problems.push('control without a name: ' + n.outerHTML.slice(0, 60));
+  }
+  const ids = [...document.querySelectorAll('[id]')].map((n) => n.id);
+  for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) problems.push('duplicate id ' + id);
+  const levels = [...document.querySelectorAll('h1, h2, h3, h4')].map((h) => Number(h.tagName[1]));
+  if (levels.filter((l) => l === 1).length !== 1) problems.push('page does not have exactly one h1');
+  if (levels.some((l, i) => i && l > levels[i - 1] + 1)) problems.push('heading level skipped: ' + levels.join(' '));
+  return problems;
+}
+
 const rows = [];
 const errors = [];
 const requests = {};
@@ -101,7 +147,9 @@ const requests = {};
 async function flow(name, role, width, run, { empty = false } = {}) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
-  await page.setViewport({ width, height: 740, isMobile: width < 1024, hasTouch: width < 1024 });
+  // Firefox cannot imitate a touch screen; it is checked at the same widths without one.
+  const touch = !firefox && width < 1024;
+  await page.setViewport({ width, height: 740, isMobile: touch, hasTouch: touch });
   await page.emulateTimezone('UTC');
   await page.evaluateOnNewDocument((now, session) => {
     const RealDate = Date;
@@ -109,17 +157,20 @@ async function flow(name, role, width, run, { empty = false } = {}) {
       constructor(...args) { super(...(args.length ? args : [now])); }
       static now() { return now; }
     };
-    if (session) sessionStorage.setItem('skillproof.session', session);
+    // The blank page a tab starts on has no storage in Firefox.
+    if (session && location.protocol.startsWith('http')) sessionStorage.setItem('skillproof.session', session);
   }, NOW, role && JSON.stringify({ role, fullName: 'Learner Test 01', token: 'mock' }));
 
   const sent = [];
   await page.setRequestInterception(true);
-  page.on('request', (request) => {
+  page.on('request', async (request) => {
     const url = new URL(request.url());
     if (!url.pathname.startsWith('/api/')) return request.continue();
     const path = url.pathname.slice(4);
     const method = request.method();
-    const body = request.postData() ? JSON.parse(request.postData()) : undefined;
+    // fetchPostData, because Firefox does not give the body directly.
+    const text = request.hasPostData() ? await request.fetchPostData() : undefined;
+    const body = text ? JSON.parse(text) : undefined;
     if (method !== 'GET' || url.search) sent.push({ method, path: path + url.search, ...(body && { body }) });
     const { status, data } = answer(role, method, path, url, body, empty);
     if (status === 404) errors.push(`${name}: ${data.message}`);
@@ -154,6 +205,9 @@ async function flow(name, role, width, run, { empty = false } = {}) {
       return { page: root.scrollWidth - root.clientWidth, main: main ? main.scrollWidth - main.clientWidth : 0, small };
     });
     rows.push({ state: `${name}/${label}`, width, overflow: Math.max(m.page, m.main), small: m.small });
+    if (SHOT_WIDTHS.includes(width)) {
+      for (const problem of await page.evaluate(audit)) errors.push(`${name}/${label} at ${width}: ${problem}`);
+    }
     if (shots && SHOT_WIDTHS.includes(width)) {
       await page.screenshot({ path: join(shots, `${name}-${label}-${width}.png`), fullPage: true });
     }
@@ -379,9 +433,9 @@ const menuFlow = (routes) => async ({ page, go, state }) => {
     && document.body.style.overflow === ''
     && getComputedStyle(document.querySelector('.sidebar')).visibility === 'hidden');
 
-  // Without the slide animation, so that taps do not land on a moving drawer.
-  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await go('/', 'Welcome,');
+  // Without the slide animation, so that taps do not land on a moving drawer.
+  await page.addStyleTag({ content: '* { transition: none !important; }' });
   const shortcuts = await page.$$eval('.shortcuts a', (links) => links.map((a) => a.getAttribute('href')));
   if (shortcuts.join() !== routes.slice(1).join()) throw new Error('Dashboard shortcuts lead to ' + shortcuts.join());
   const listed = await page.$$eval('nav a', (links) => links.map((a) => a.getAttribute('href')));

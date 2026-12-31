@@ -18,6 +18,8 @@ writeFileSync(evidence, 'Synthetic evidence file\n');
 const browser = await puppeteer.launch({ defaultViewport: { width: 1000, height: 750 } });
 const page = await browser.newPage();
 const errors = [];
+// No colour fades or slides, so that a screenshot never catches one halfway.
+await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('dialog', (d) => d.accept());
 
@@ -44,7 +46,16 @@ async function shot(name) {
   if (!shots) return;
   shotNumber += 1;
   const number = String(shotNumber).padStart(2, '0');
-  await page.screenshot({ path: join(shots, `m-${number}-${name}.png`), fullPage: true });
+  // A picture of a scrolled page would show the sticky menu halfway down.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  // Chrome sometimes returns only the window; the height is in the PNG header, so check and retry.
+  for (let attempt = 1; ; attempt += 1) {
+    const image = await page.screenshot({ path: join(shots, `m-${number}-${name}.png`), fullPage: true });
+    if (Buffer.from(image).readUInt32BE(20) >= height) return;
+    if (attempt === 5) throw new Error(`Screenshot ${name} is shorter than the page`);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+  }
 }
 
 async function signOut() {

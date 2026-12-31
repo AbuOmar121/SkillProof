@@ -1,4 +1,8 @@
 import { useState } from 'react';
+import Alert from './components/Alert';
+import DataTable from './components/DataTable';
+import DetailList from './components/DetailList';
+import EmptyState from './components/EmptyState';
 import Field from './Field';
 import { useLoad } from './useApi';
 import { Status } from './ui';
@@ -17,15 +21,13 @@ function Result({ response }) {
       <p className={`badge result ${response.result.toLowerCase()}`}>{RESULT[response.result]}</p>
       <p>Checked {new Date(response.checkedAt).toLocaleString()}</p>
       {d ? (
-        <table>
-          <tbody>
-            <tr><th>Learner</th><td>{d.learner}</td></tr>
-            <tr><th>Competency</th><td>{d.competency}</td></tr>
-            <tr><th>Level</th><td>{d.level}</td></tr>
-            <tr><th>Issuer</th><td>{d.issuer}</td></tr>
-            <tr><th>Valid</th><td>{d.validFrom} to {d.validUntil || 'no end date'}</td></tr>
-          </tbody>
-        </table>
+        <DetailList items={[
+          ['Learner', d.learner],
+          ['Competency', d.competency],
+          ['Level', d.level],
+          ['Issuer', d.issuer],
+          ['Valid', `${d.validFrom} to ${d.validUntil || 'no end date'}`],
+        ]} />
       ) : <p>The credential could not be verified. No details are shown.</p>}
     </div>
   );
@@ -63,23 +65,18 @@ export default function Verify({ call }) {
         <Field label="Open by share code" name="code" required maxLength={12} />
         <button type="submit">Open</button>
       </form>
-      {message && <p className="error" role="alert">{message}</p>}
+      <Alert>{message}</Alert>
       <Status data={shares.data} error={shares.error} />
-      {shares.data?.length === 0 && <p>No shares yet.</p>}
+      {shares.data?.length === 0 && <EmptyState>No shares yet.</EmptyState>}
       {shares.data?.length > 0 && (
-        <table>
-          <thead><tr><th>Learner</th><th>Purpose</th><th>Access ends</th><th>Status</th></tr></thead>
-          <tbody>
-            {shares.data.map((g) => (
-              <tr key={g.id}>
-                <td>{g.learner}</td><td>{g.purpose}</td><td>{g.endDate}</td>
-                <td>{g.status === 'ACTIVE'
-                  ? <button className="link dark" onClick={() => openCode(g.shareCode)}>Open</button>
-                  : g.status.toLowerCase()}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <DataTable rows={shares.data} rowKey={(g) => g.id} columns={[
+          { title: 'Learner', cell: (g) => g.learner },
+          { title: 'Purpose', cell: (g) => g.purpose },
+          { title: 'Access ends', cell: (g) => g.endDate },
+          { title: 'Status', cell: (g) => (g.status === 'ACTIVE'
+            ? <button className="link dark" onClick={() => openCode(g.shareCode)}>Open</button>
+            : g.status.toLowerCase()) },
+        ]} />
       )}
       {open && (
         <section>

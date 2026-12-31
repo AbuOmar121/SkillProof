@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import Alert from './components/Alert';
+import EmptyState from './components/EmptyState';
 import { useLoad } from './useApi';
 import { Status } from './ui';
 
@@ -25,8 +27,8 @@ export default function Shares({ call }) {
     <>
       <h1>My shares and consent history</h1>
       <Status data={data} error={error} />
-      {message && <p role="status">{message}</p>}
-      {data?.length === 0 && <p>You have not shared anything yet.</p>}
+      <Alert notice>{message}</Alert>
+      {data?.length === 0 && <EmptyState>You have not shared anything yet.</EmptyState>}
       {data?.map((g) => (
         <section className="panel" key={g.id}>
           <h2>{g.verifier} · {g.verifierOrganisation}</h2>

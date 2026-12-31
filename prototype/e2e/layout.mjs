@@ -1,8 +1,8 @@
 // Layout and request check for the screens. Every /api call is answered here with synthetic data,
 // so no database is read or written and the screenshots can be compared between changes.
-//   [BASE_URL=http://localhost:8088] [SHOTS=shots/name] [STRICT=1] npm run layout
-// Always fails on page errors or when the requests sent differ from expected-requests.json.
-// STRICT=1 also fails on horizontal overflow.
+//   [BASE_URL=http://localhost:8088] [SHOTS=shots/name] npm run layout
+// Fails on page errors, a misbehaving phone menu, horizontal overflow, or when the requests sent
+// differ from expected-requests.json.
 import puppeteer from 'puppeteer';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -416,4 +416,4 @@ if (errors.length) {
 } else {
   console.log('Requests match expected-requests.json');
 }
-if (process.env.STRICT && overflowing) process.exitCode = 1;
+if (overflowing) process.exitCode = 1;

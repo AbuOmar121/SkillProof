@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import DataTable from './components/DataTable';
+import EmptyState from './components/EmptyState';
+import SelectField from './components/SelectField';
 import Field from './Field';
 import { useLoad } from './useApi';
 import { Status } from './ui';
@@ -23,30 +26,23 @@ export default function History({ call }) {
     <>
       <h1>Audit history</h1>
       <form className="filters" onSubmit={filter}>
-        <div className="field">
-          <label htmlFor="action">Action</label>
-          <select id="action" name="action">
-            <option value="">All</option>
-            {ACTIONS.map((a) => <option key={a}>{a}</option>)}
-          </select>
-        </div>
+        <SelectField label="Action" name="action">
+          <option value="">All</option>
+          {ACTIONS.map((a) => <option key={a}>{a}</option>)}
+        </SelectField>
         <Field label="From" name="from" type="date" />
         <Field label="To" name="to" type="date" />
         <button type="submit" className="secondary">Filter</button>
       </form>
       <Status data={data} error={error} />
-      {data?.length === 0 && <p>No events.</p>}
+      {data?.length === 0 && <EmptyState>No events.</EmptyState>}
       {data?.length > 0 && (
-        <table>
-          <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th></tr></thead>
-          <tbody>
-            {data.map((e) => (
-              <tr key={e.id}>
-                <td>{new Date(e.time).toLocaleString()}</td><td>{e.actor}</td><td>{e.action}</td><td>{e.target}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <DataTable rows={data} rowKey={(e) => e.id} columns={[
+          { title: 'Time', cell: (e) => new Date(e.time).toLocaleString() },
+          { title: 'Actor', cell: (e) => e.actor },
+          { title: 'Action', cell: (e) => e.action },
+          { title: 'Target', cell: (e) => e.target },
+        ]} />
       )}
       {data?.length === 200 && <p>Showing the newest 200 events. Use the filters to narrow the list.</p>}
     </>

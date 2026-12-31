@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import Alert from './components/Alert';
+import DataTable from './components/DataTable';
 import Field from './Field';
 import { useLoad } from './useApi';
 import { fieldErrors, Status } from './ui';
@@ -27,17 +29,12 @@ export default function Competencies({ call }) {
       <h1>Competencies</h1>
       <Status data={data} error={error} />
       {data && (
-        <table>
-          <thead><tr><th>Title</th><th>Category</th><th>Version</th><th>Levels</th></tr></thead>
-          <tbody>
-            {data.map((c) => (
-              <tr key={c.id}>
-                <td>{c.title}</td><td>{c.category}</td><td>{c.version}</td>
-                <td>{c.levels.map((l) => l.name).join(', ')}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <DataTable rows={data} rowKey={(c) => c.id} columns={[
+          { title: 'Title', cell: (c) => c.title },
+          { title: 'Category', cell: (c) => c.category },
+          { title: 'Version', cell: (c) => c.version },
+          { title: 'Levels', cell: (c) => c.levels.map((l) => l.name).join(', ') },
+        ]} />
       )}
       <h2>New competency</h2>
       <form onSubmit={create} className="form">
@@ -47,7 +44,7 @@ export default function Competencies({ call }) {
         <Field label="Evidence criteria" name="evidenceCriteria" required maxLength={2000} />
         <Field label="Attainment levels, lowest first, separated by commas" name="levels" required
           defaultValue="Foundation, Intermediate, Advanced" />
-        {message && <p className="error" role="alert">{message}</p>}
+        <Alert>{message}</Alert>
         <button type="submit">Save</button>
       </form>
     </>

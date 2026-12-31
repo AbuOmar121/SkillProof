@@ -179,8 +179,56 @@ th { background: var(--color-surface-tint); font-size: var(--text-label); font-w
 /* Keeps a 44 px text button level with the text of its row. */
 td button.link { margin-block: -0.625rem; }
 
+/* A data table becomes one card per row when the space it has, not the window, is narrow. */
+.table-wrap { position: relative; container-type: inline-size; margin: var(--space-3) 0; }
+.table-wrap table { margin: 0; }
+
+@container (max-width: 40rem) {
+  table.data, table.data tbody, table.data tr { display: block; }
+  table.data { background: none; }
+  table.data thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  table.data tr {
+    margin-bottom: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-1);
+  }
+  table.data td {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 35%) minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: center;
+    padding: var(--space-1) 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  /* The empty alternative stops screen readers repeating the column header. */
+  table.data td::before {
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    color: var(--color-text-secondary);
+    font-size: var(--text-label);
+    font-weight: 600;
+  }
+  table.data td:empty { display: none; }
+  table.data td a { display: inline-flex; align-items: center; min-height: var(--control-height); }
+  table.data td button.link { margin-block: 0; }
+}
+
+/* Labelled facts */
+.details { margin: var(--space-3) 0; padding: var(--space-1) var(--space-4); background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: var(--radius-m); }
+.details div { display: grid; grid-template-columns: minmax(6rem, 30%) minmax(0, 1fr); gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-divider); }
+.details div:last-child { border-bottom: 0; }
+.details dt { color: var(--color-text-secondary); font-size: var(--text-label); font-weight: 600; }
+.details dd { margin: 0; overflow-wrap: anywhere; }
+.panel .details { padding: 0; border: 0; }
+
 /* Messages and status */
 .error { margin: var(--space-1) 0; color: var(--revoked-fg); }
+.notice { padding: var(--space-3) var(--space-4); background: var(--color-surface-tint); border-left: 4px solid var(--olive); border-radius: var(--radius-s); }
+.empty { padding: var(--space-4); border: 1px dashed var(--gray); border-radius: var(--radius-m); color: var(--color-text-secondary); }
 .badge { display: inline-block; padding: var(--space-1) var(--space-2); border-radius: var(--radius-pill); font-size: var(--text-small); font-weight: 600; white-space: nowrap; }
 .badge.active, .badge.valid { color: var(--valid-fg); background: var(--valid-bg); }
 .badge.expired { color: var(--expired-fg); background: var(--expired-bg); }

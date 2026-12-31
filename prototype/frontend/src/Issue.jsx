@@ -1,22 +1,18 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Alert from './components/Alert';
+import DetailList from './components/DetailList';
+import SelectField from './components/SelectField';
 import Field from './Field';
 import { useLoad } from './useApi';
 import { fieldErrors, Status } from './ui';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-function Select({ label, name, value, onChange, options }) {
-  return (
-    <div className="field">
-      <label htmlFor={name}>{label}</label>
-      <select id={name} name={name} required value={value} onChange={(e) => onChange(e.target.value)}>
-        <option value="">Select…</option>
-        {options.map(([id, text]) => <option key={id} value={id}>{text}</option>)}
-      </select>
-    </div>
-  );
-}
+const options = (entries) => [
+  <option key="" value="">Select…</option>,
+  ...entries.map(([id, text]) => <option key={id} value={id}>{text}</option>),
+];
 
 export default function Issue({ call }) {
   const { data, error } = useLoad(call, '/issuance/options');
@@ -68,17 +64,15 @@ export default function Issue({ call }) {
     return (
       <>
         <h1>Confirm issuance</h1>
-        <table>
-          <tbody>
-            <tr><th>Learner</th><td>{summary.learner}</td></tr>
-            <tr><th>Competency</th><td>{summary.competency} (version {summary.competencyVersion})</td></tr>
-            <tr><th>Level</th><td>{summary.level}</td></tr>
-            <tr><th>Issuer</th><td>{summary.issuer}</td></tr>
-            <tr><th>Valid</th><td>{award.validFrom} to {award.validUntil || 'no end date'}</td></tr>
-            <tr><th>Evidence</th><td>{evidence.map((e) => e.title).join(', ')}</td></tr>
-          </tbody>
-        </table>
-        {message && <p className="error" role="alert">{message}</p>}
+        <DetailList items={[
+          ['Learner', summary.learner],
+          ['Competency', `${summary.competency} (version ${summary.competencyVersion})`],
+          ['Level', summary.level],
+          ['Issuer', summary.issuer],
+          ['Valid', `${award.validFrom} to ${award.validUntil || 'no end date'}`],
+          ['Evidence', evidence.map((e) => e.title).join(', ')],
+        ]} />
+        <Alert>{message}</Alert>
         <p>
           <button className="secondary" onClick={() => setSummary(null)}>Back</button>{' '}
           <button onClick={() => send('/credentials', () => setIssued(true))}>Issue credential</button>
@@ -92,12 +86,18 @@ export default function Issue({ call }) {
       <Status data={data} error={error} />
       {data && (
         <div className="form">
-          <Select label="Learner" name="learnerId" value={award.learnerId} onChange={set('learnerId')}
-            options={data.learners.map((l) => [l.id, `${l.name} (${l.studentNumber})`])} />
-          <Select label="Competency" name="competencyId" value={award.competencyId} onChange={set('competencyId')}
-            options={data.competencies.map((c) => [c.id, c.title])} />
-          <Select label="Attainment level" name="levelId" value={award.levelId} onChange={set('levelId')}
-            options={(competency?.levels || []).map((l) => [l.id, l.name])} />
+          <SelectField label="Learner" name="learnerId" required value={award.learnerId}
+            onChange={(e) => set('learnerId')(e.target.value)}>
+            {options(data.learners.map((l) => [l.id, `${l.name} (${l.studentNumber})`]))}
+          </SelectField>
+          <SelectField label="Competency" name="competencyId" required value={award.competencyId}
+            onChange={(e) => set('competencyId')(e.target.value)}>
+            {options(data.competencies.map((c) => [c.id, c.title]))}
+          </SelectField>
+          <SelectField label="Attainment level" name="levelId" required value={award.levelId}
+            onChange={(e) => set('levelId')(e.target.value)}>
+            {options((competency?.levels || []).map((l) => [l.id, l.name]))}
+          </SelectField>
           <Field label="Valid from" name="validFrom" type="date" value={award.validFrom} max={today()}
             onChange={(e) => set('validFrom')(e.target.value)} />
           <Field label="Valid until (optional)" name="validUntil" type="date" value={award.validUntil}
@@ -127,7 +127,7 @@ export default function Issue({ call }) {
             <button type="submit" className="secondary">Add evidence</button>
           </form>
 
-          {message && <p className="error" role="alert">{message}</p>}
+          <Alert>{message}</Alert>
           <button onClick={() => send('/credentials/preview', setSummary)}
             disabled={!award.learnerId || !award.levelId || !award.validFrom || evidence.length === 0}>
             Review and confirm

@@ -2,12 +2,12 @@
  * A table that turns into one card per row when its own space is narrow (see components.css).
  * The roles are explicit because some browsers drop table semantics once the display is changed.
  *
- * columns: [{ title, cell: (row) => content }]
+ * columns: [{ title, cell: (row) => content }]; variant adds a class for a different card layout.
  */
-export default function DataTable({ columns, rows, rowKey }) {
+export default function DataTable({ columns, rows, rowKey, variant }) {
   return (
     <div className="table-wrap">
-      <table className="data" role="table">
+      <table className={variant ? `data ${variant}` : 'data'} role="table">
         <thead role="rowgroup">
           <tr role="row">{columns.map((c) => <th key={c.title} role="columnheader" scope="col">{c.title}</th>)}</tr>
         </thead>

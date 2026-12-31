@@ -1,5 +1,5 @@
 import Alert from './components/Alert';
-const BADGES = { ACTIVE: '● Active', EXPIRED: '⏳ Expired', REVOKED: '✖ Revoked' };
+const BADGES = { ACTIVE: '● Active', EXPIRED: '⏳ Expired', REVOKED: '✖ Revoked', WITHDRAWN: '✖ Withdrawn' };
 
 export const Badge = ({ state }) => <span className={`badge ${state.toLowerCase()}`}>{BADGES[state]}</span>;
 

@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import Alert from './components/Alert';
+import DetailList from './components/DetailList';
 import EmptyState from './components/EmptyState';
 import { useLoad } from './useApi';
-import { Status } from './ui';
-
-const STATUS = { ACTIVE: '● Active', WITHDRAWN: '✖ Withdrawn', EXPIRED: '⏳ Expired' };
+import { Badge, Status } from './ui';
 
 export default function Shares({ call }) {
   const { data, error, reload } = useLoad(call, '/shares');
@@ -29,18 +28,27 @@ export default function Shares({ call }) {
       <Status data={data} error={error} />
       <Alert notice>{message}</Alert>
       {data?.length === 0 && <EmptyState>You have not shared anything yet.</EmptyState>}
-      {data?.map((g) => (
-        <section className="panel" key={g.id}>
-          <h2>{g.verifier} · {g.verifierOrganisation}</h2>
-          <p><strong>{STATUS[g.status]}</strong> · ends {g.endDate} · code <span className="code">{g.shareCode}</span></p>
-          <p>Purpose: {g.purpose}</p>
-          <p>Credentials: {g.credentials.map((c) => c.competency).join(', ')}</p>
-          {g.accesses.length === 0 ? <p>Not accessed yet.</p> : (
-            <ul>{g.accesses.map((a, i) => <li key={i}>{new Date(a.time).toLocaleString()} — {a.event}</li>)}</ul>
-          )}
-          {g.status === 'ACTIVE' && <button className="danger" onClick={() => withdraw(g)}>Withdraw consent</button>}
-        </section>
-      ))}
+      <div className="grants">
+        {data?.map((g) => (
+          <section className="panel" key={g.id}>
+            <Badge state={g.status} />
+            <h2>{g.verifier} · {g.verifierOrganisation}</h2>
+            <DetailList items={[
+              ['Access ends', g.endDate],
+              ['Share code', <span className="code">{g.shareCode}</span>],
+              ['Purpose', g.purpose],
+              ['Credentials', g.credentials.map((c) => c.competency).join(', ')],
+            ]} />
+            <h3>Access log</h3>
+            {g.accesses.length === 0 ? <p>Not accessed yet.</p> : (
+              <ol className="timeline">
+                {g.accesses.map((a, i) => <li key={i}>{new Date(a.time).toLocaleString()} — {a.event}</li>)}
+              </ol>
+            )}
+            {g.status === 'ACTIVE' && <button className="danger" onClick={() => withdraw(g)}>Withdraw consent</button>}
+          </section>
+        ))}
+      </div>
     </>
   );
 }
